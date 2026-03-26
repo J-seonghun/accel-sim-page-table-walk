@@ -850,8 +850,8 @@ ispass-2009:
     exec_dir: "$GPUAPPS_ROOT/bin/$CUDA_VERSION/release/"
     data_dirs: "$GPUAPPS_ROOT/data_dirs/cuda/ispass-2009/"
     execs:
-        - ispass-2009-AES:
-            - args:  e 128 ./data/output.bmp ./data/key128.txt
+        #- ispass-2009-AES:
+            #- args:  e 128 ./data/output.bmp ./data/key128.txt
         - ispass-2009-BFS:
             - args:  ./data/graph65536.txt
         # Compile Issues
@@ -861,8 +861,8 @@ ispass-2009:
             - args:
         - ispass-2009-LPS:
             - args:
-        - ispass-2009-MUM:
-            - args:  ./data/NC_003997.20k.fna ./data/NC_003997_q25bp.50k.fna
+        #- ispass-2009-MUM:
+            #- args:  ./data/NC_003997.20k.fna ./data/NC_003997_q25bp.50k.fna
         - ispass-2009-NN:
             - args:  28
         - ispass-2009-NQU:

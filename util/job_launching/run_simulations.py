@@ -411,7 +411,7 @@ class ConfigurationSpec:
             config_text += "\n" + "-hw_perf_bench_name " + bench_name + "\n"
 
         if options.trace_dir != "":
-            cfgsubdir = re.sub(r".*(configs.*)gpgpusim.config", r"\1", config_text_file)
+            cfgsubdir = re.sub(r".*(configs.*)/[^/]+\.config$", r"\1/", config_text_file) # re.sub(r".*(configs.*)gpgpusim.config", r"\1", config_text_file)
             config_text += "\n" + "# Accel-Sim Parameters" + "\n"
             accelsim_cfg = os.path.expandvars(
                 os.path.join("$ACCELSIM_ROOT", cfgsubdir, "trace.config")

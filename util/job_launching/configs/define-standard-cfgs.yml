@@ -49,6 +49,34 @@ A100:
 GTX480:
     base_file: "$GPGPUSIM_ROOT/configs/tested-cfgs/SM2_GTX480/gpgpusim.config"
 
+# SHJ : custom configs for address translation
+RTX3070_all_ideal_components:
+    base_file: "$GPGPUSIM_ROOT/configs/tested-cfgs/SM86_RTX3070/sh_all_ideal_comp.config"
+
+RTX3070_ptb_ideal:
+    base_file: "$GPGPUSIM_ROOT/configs/tested-cfgs/SM86_RTX3070/sh_ptb_ideal.config"
+
+RTX3070_ptw_ideal:
+    base_file: "$GPGPUSIM_ROOT/configs/tested-cfgs/SM86_RTX3070/sh_ptw_ideal.config"
+
+RTX3070_pwc_ideal:
+    base_file: "$GPGPUSIM_ROOT/configs/tested-cfgs/SM86_RTX3070/sh_pwc_ideal.config"
+
+RTX3070_l1tlb_ideal:
+    base_file: "$GPGPUSIM_ROOT/configs/tested-cfgs/SM86_RTX3070/sh_l1tlb_ideal.config"
+
+RTX3070_l2tlb_ideal:
+    base_file: "$GPGPUSIM_ROOT/configs/tested-cfgs/SM86_RTX3070/sh_l2tlb_ideal.config"
+
+RTX3070_real:
+    base_file: "$GPGPUSIM_ROOT/configs/tested-cfgs/SM86_RTX3070/sh_realistic.config"
+
+RTX3070_superpage:
+    base_file: "$GPGPUSIM_ROOT/configs/tested-cfgs/SM86_RTX3070/sh_superpage.config"
+
+RTX3070_mpw_real:
+    base_file: "$GPGPUSIM_ROOT/configs/tested-cfgs/SM86_RTX3070/sh_mpw_real.config"
+
 # To keep your configurations straight - we recommend specifying
 # If you are using SASS or PTX in the config:
 #   For example: QV100-SASS or QV100-PTX.

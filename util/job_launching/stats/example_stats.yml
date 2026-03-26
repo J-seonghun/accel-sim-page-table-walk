@@ -26,6 +26,30 @@ collect_aggregate:
     - 'kernel_launch_uid\s*=\s*(.*)'
     - 'gpgpu_n_shmem_bkconflict\s*=\s*(.*)'
     - 'gpgpu_n_l1cache_bkconflict\s*=\s*(.*)'
+    # SHJ: Address Translation stats
+    - 'l1_tlb_total_hits\s*=\s*(.*)'
+    - 'l1_tlb_total_misses\s*=\s*(.*)'
+    - 'l1_tlb_total_accesses\s*=\s*(.*)'
+    - 'l2_tlb_total_hits\s*=\s*(.*)'
+    - 'l2_tlb_total_misses\s*=\s*(.*)'
+    - 'l2_tlb_total_accesses\s*=\s*(.*)'
+    - 'l2_tlb_total_walks\s*=\s*(.*)'
+    - 'l2_tlb_cold_misses\s*=\s*(.*)'
+    - 'l2_tlb_mshr_hit_misses\s*=\s*(.*)'
+    - 'l2_tlb_page_faults\s*=\s*(.*)'
+    - 'l2_tlb_allocated_pages\s*=\s*(.*)'
+    - 'l2_tlb_capacity_misses\s*=\s*(.*)'
+    - 'ptw_total_walks\s*=\s*(.*)'
+    - 'ptw_total_level_requests\s*=\s*(.*)'
+    - 'ptw_total_walk_latency\s*=\s*(.*)'
+    - 'ptw_pwc_skipped_levels\s*=\s*(.*)'
+    - 'ptw_buffer_full_stalls\s*=\s*(.*)'
+    - 'ptw_queued_walks\s*=\s*(.*)'
+    - 'ptw_total_queueing_delay\s*=\s*(.*)'
+    - 'ptw_l2_accesses\s*=\s*(.*)'
+    - 'ptw_l2_hits\s*=\s*(.*)'
+    - 'ptw_l2_misses\s*=\s*(.*)'
+    - 'ptw_dram_requests\s*=\s*(.*)'
 
 
 # These stats are reset each kernel and should not be diff'd
@@ -34,6 +58,15 @@ collect_abs:
     - 'gpu_ipc\s*=\s*(.*)'
     - 'gpu_occupancy\s*=\s*(.*)%'
     - 'L2_BW\s*=\s*(.*)\s*GB\/Sec'
+    # SHJ: Address Translation rates
+    - 'l1_tlb_hit_rate\s*=\s*(.*)'
+    - 'l2_tlb_hit_rate\s*=\s*(.*)'
+    - 'ptw_avg_walk_latency\s*=\s*(.*)'
+    - 'ptw_avg_queueing_delay\s*=\s*(.*)'
+    - 'ptw_avg_levels_per_walk\s*=\s*(.*)'
+    - 'ptw_l2_hit_rate\s*=\s*(.*)'
+    - 'l2_tlb_page_fault_latency\s*=\s*(.*)'
+    - 'l2_tlb_hit_rate_excl_cold\s*=\s*(.*)'
 
 # These stats are rates that aggregate - but cannot be diff'd
 # Only valid as a snapshot and most useful for the final kernel launch
@@ -42,3 +75,4 @@ collect_rates:
     - 'gpgpu_simulation_rate\s+=\s+(.*)\s+\(cycle\/sec\)'
     - 'gpgpu_silicon_slowdown\s*=\s*(.*)x'
     - 'gpu_tot_ipc\s*=\s*(.*)'
+

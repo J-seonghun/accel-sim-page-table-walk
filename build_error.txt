@@ -1,0 +1,937 @@
+make: Entering directory '/home/jeong/accel-sim-framework/gpu-simulator'
+if [ ! -d ./bin/release ]; then mkdir -p ./bin/release; fi;
+if [ ! -d ./build/release ]; then mkdir -p ./build/release; fi;
+touch ./build/release/main.makedepend
+makedepend -f./build/release/main.makedepend -p./build/release/ main.cc 2> /dev/null
+make -C trace-driven depend
+make -C trace-parser depend
+make -C /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim
+echo "const char *g_accelsim_version=\"accelsim-commit-f28591a_modified_0.0_26-03-04-20-11-41\";" > ./build/release/accelsim_version.h
+make[1]: Entering directory '/home/jeong/accel-sim-framework/gpu-simulator/trace-driven'
+make[1]: Entering directory '/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim'
+make[1]: Entering directory '/home/jeong/accel-sim-framework/gpu-simulator/trace-parser'
+touch ../build/release/trace-driven.Makefile.makedepend
+touch ../build/release/trace-parser.Makefile.makedepend
+makedepend -f../build/release/trace-driven.Makefile.makedepend -p../build/release/ trace_driven.cc 2> /dev/null
+makedepend -f../build/release/trace-parser.Makefile.makedepend -p../build/release/ trace_parser.cc 2> /dev/null
+make[1]: 'depend' is up to date.
+make[1]: Leaving directory '/home/jeong/accel-sim-framework/gpu-simulator/trace-driven'
+make -C trace-driven
+make[1]: 'depend' is up to date.
+make[1]: Leaving directory '/home/jeong/accel-sim-framework/gpu-simulator/trace-parser'
+make -C trace-parser
+make[1]: Entering directory '/home/jeong/accel-sim-framework/gpu-simulator/trace-driven'
+make[1]: Entering directory '/home/jeong/accel-sim-framework/gpu-simulator/trace-parser'
+touch ../build/release/trace-driven.Makefile.makedepend
+touch ../build/release/trace-parser.Makefile.makedepend
+makedepend -f../build/release/trace-driven.Makefile.makedepend -p../build/release/ trace_driven.cc 2> /dev/null
+makedepend -f../build/release/trace-parser.Makefile.makedepend -p../build/release/ trace_parser.cc 2> /dev/null
+make[1]: Nothing to be done for 'trace-driven'.
+make[1]: Leaving directory '/home/jeong/accel-sim-framework/gpu-simulator/trace-driven'
+make[1]: Nothing to be done for 'trace-parser'.
+make[1]: Leaving directory '/home/jeong/accel-sim-framework/gpu-simulator/trace-parser'
+
+	Building GPGPU-Sim version 4.2.0 (build gpgpu-sim_git-commit-6c3cf4ff_modified_5.0) with CUDA version 12.2
+
+if [ ! -d lib/gcc-12.3.0/cuda-12020/release ]; then mkdir -p lib/gcc-12.3.0/cuda-12020/release; fi;
+if [ ! -d /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/libcuda ]; then mkdir -p /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/libcuda; fi;
+if [ ! -d /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/cuda-sim ]; then mkdir -p /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/cuda-sim; fi;
+Warning: gpgpu-sim is building without opencl support. Make sure NVOPENCL_LIBDIR and NVOPENCL_INCDIR are set
+if [ ! -d /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/cuda-sim/decuda_pred_table ]; then mkdir -p /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/cuda-sim/decuda_pred_table; fi;
+if [ ! -d /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/gpgpu-sim ]; then mkdir -p /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/gpgpu-sim; fi;
+if [ ! -d /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/libopencl ]; then mkdir -p /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/libopencl; fi;
+if [ ! -d /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/libopencl/bin ]; then mkdir -p /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/libopencl/bin; fi;
+if [ ! -d /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/intersim2 ]; then mkdir -p /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/intersim2; fi;
+if [ ! -d /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/cuobjdump_to_ptxplus ]; then mkdir -p /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/cuobjdump_to_ptxplus; fi;
+if [ ! -d /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/accelwattch ]; then mkdir -p /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/accelwattch; fi;
+if [ ! -d /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/accelwattch/cacti ]; then mkdir -p /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/accelwattch/cacti; fi;
+make -C ./src/cuda-sim/ depend
+make -C /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src/accelwattch/ depend
+make[2]: Entering directory '/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src/cuda-sim'
+make[2]: Entering directory '/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src/accelwattch'
+make[3]: Entering directory '/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src/accelwattch'
+touch /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/accelwattch/Makefile.makedepend
+makedepend -f/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/accelwattch/Makefile.makedepend -p/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/accelwattch/ Ucache.cc XML_Parse.cc arbiter.cc area.cc array.cc bank.cc basic_circuit.cc basic_components.cc cacti_interface.cc component.cc core.cc crossbar.cc decoder.cc htree2.cc interconnect.cc io.cc iocontrollers.cc logic.cc main.cc mat.cc memoryctrl.cc noc.cc nuca.cc parameter.cc processor.cc router.cc sharedcache.cc subarray.cc technology.cc uca.cc wire.cc xmlParser.cc gpgpu_sim_wrapper.cc  2> /dev/null
+make -C ./cacti/ depend
+make[4]: Entering directory '/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src/accelwattch/cacti'
+make[5]: Entering directory '/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src/accelwattch/cacti'
+touch /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/accelwattch/cacti/Makefile.makedepend
+makedepend -f/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/accelwattch/cacti/Makefile.makedepend -p/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/accelwattch/cacti/ area.cc bank.cc mat.cc main.cc Ucache.cc io.cc technology.cc basic_circuit.cc parameter.cc decoder.cc component.cc uca.cc subarray.cc wire.cc htree2.cc cacti_interface.cc router.cc nuca.cc crossbar.cc arbiter.cc  2> /dev/null
+make[5]: Nothing to be done for 'depend'.
+make[5]: Leaving directory '/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src/accelwattch/cacti'
+make[4]: Leaving directory '/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src/accelwattch/cacti'
+make[3]: Nothing to be done for 'depend'.
+make[3]: Leaving directory '/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src/accelwattch'
+make[2]: Leaving directory '/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src/accelwattch'
+make -C /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src/accelwattch/ 
+make[2]: Entering directory '/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src/accelwattch'
+touch /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/cuda-sim/Makefile.makedepend
+make[3]: Entering directory '/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src/accelwattch'
+makedepend -f/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/cuda-sim/Makefile.makedepend -p/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/cuda-sim/ cuda_device_printf.cc cuda_device_runtime.cc cuda-sim.cc instructions.cc memory.cc ptx_ir.cc ptx_loader.cc ptx_parser.cc ptx_sim.cc ptx-stats.cc 2> /dev/null
+touch /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/accelwattch/Makefile.makedepend
+makedepend -f/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/accelwattch/Makefile.makedepend -p/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/accelwattch/ Ucache.cc XML_Parse.cc arbiter.cc area.cc array.cc bank.cc basic_circuit.cc basic_components.cc cacti_interface.cc component.cc core.cc crossbar.cc decoder.cc htree2.cc interconnect.cc io.cc iocontrollers.cc logic.cc main.cc mat.cc memoryctrl.cc noc.cc nuca.cc parameter.cc processor.cc router.cc sharedcache.cc subarray.cc technology.cc uca.cc wire.cc xmlParser.cc gpgpu_sim_wrapper.cc  2> /dev/null
+make[2]: 'depend' is up to date.
+make[2]: Leaving directory '/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src/cuda-sim'
+make -C ./src/cuda-sim/
+make[2]: Entering directory '/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src/cuda-sim'
+make -C ./cacti/ depend
+make[4]: Entering directory '/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src/accelwattch/cacti'
+make[5]: Entering directory '/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src/accelwattch/cacti'
+touch /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/accelwattch/cacti/Makefile.makedepend
+makedepend -f/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/accelwattch/cacti/Makefile.makedepend -p/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/accelwattch/cacti/ area.cc bank.cc mat.cc main.cc Ucache.cc io.cc technology.cc basic_circuit.cc parameter.cc decoder.cc component.cc uca.cc subarray.cc wire.cc htree2.cc cacti_interface.cc router.cc nuca.cc crossbar.cc arbiter.cc  2> /dev/null
+make[5]: Nothing to be done for 'depend'.
+make[5]: Leaving directory '/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src/accelwattch/cacti'
+make[4]: Leaving directory '/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src/accelwattch/cacti'
+make[3]: Nothing to be done for 'all'.
+make[3]: Leaving directory '/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src/accelwattch'
+make[2]: Leaving directory '/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src/accelwattch'
+touch /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/cuda-sim/Makefile.makedepend
+makedepend -f/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/cuda-sim/Makefile.makedepend -p/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/cuda-sim/ cuda_device_printf.cc cuda_device_runtime.cc cuda-sim.cc instructions.cc memory.cc ptx_ir.cc ptx_loader.cc ptx_parser.cc ptx_sim.cc ptx-stats.cc 2> /dev/null
+g++  -c -O3 -g3 -Wall -Wno-unused-function -Wno-sign-compare -I/usr/local/cuda-12.2//include  -I/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/cuda-sim/ -I. -I/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release -fPIC  -DTRACING_ON=1 -DCUDART_VERSION=12020 -std=c++0x ptx_loader.cc -o /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/cuda-sim/ptx_loader.o
+g++  -c -O3 -g3 -Wall -Wno-unused-function -Wno-sign-compare -I/usr/local/cuda-12.2//include  -I/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/cuda-sim/ -I. -I/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release -fPIC  -DTRACING_ON=1 -DCUDART_VERSION=12020 -std=c++0x instructions.cc -o /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/cuda-sim/instructions.o
+g++  -c -O3 -g3 -Wall -Wno-unused-function -Wno-sign-compare -I/usr/local/cuda-12.2//include  -I/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/cuda-sim/ -I. -I/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release -fPIC  -DTRACING_ON=1 -DCUDART_VERSION=12020 -std=c++0x cuda-sim.cc -o /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/cuda-sim/cuda-sim.o
+g++  -c -O3 -g3 -Wall -Wno-unused-function -Wno-sign-compare -I/usr/local/cuda-12.2//include  -I/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/cuda-sim/ -I. -I/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release -fPIC  -DTRACING_ON=1 -DCUDART_VERSION=12020 -std=c++0x ptx_ir.cc -o /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/cuda-sim/ptx_ir.o
+g++  -c -O3 -g3 -Wall -Wno-unused-function -Wno-sign-compare -I/usr/local/cuda-12.2//include  -I/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/cuda-sim/ -I. -I/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release -fPIC  -DTRACING_ON=1 -DCUDART_VERSION=12020 -std=c++0x ptx_sim.cc -o /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/cuda-sim/ptx_sim.o
+In file included from cuda-math.h:354,
+                 from instructions.cc:54:
+/usr/local/cuda-12.2//include/math_functions.h:54:2: warning: #warning "math_functions.h is an internal header file and must not be used directly.  This file will be removed in a future CUDA release.  Please use cuda_runtime_api.h or cuda_runtime.h instead." [-Wcpp]
+   54 | #warning "math_functions.h is an internal header file and must not be used directly.  This file will be removed in a future CUDA release.  Please use cuda_runtime_api.h or cuda_runtime.h instead."
+      |  ^~~~~~~
+In file included from ../../libcuda/../src/cuda-sim/../gpgpu-sim/shader.h:54,
+                 from ../../libcuda/../src/cuda-sim/cuda-sim.h:37,
+                 from ../../libcuda/gpgpu_context.h:3,
+                 from ptx_loader.cc:34:
+../../libcuda/../src/cuda-sim/../gpgpu-sim/gpu-cache.h: In constructor ‘baseline_cache::baseline_cache(const char*, cache_config&, int, int, mem_fetch_interface*, mem_fetch_status, cache_gpu_level, gpgpu_sim*)’:
+../../libcuda/../src/cuda-sim/../gpgpu-sim/gpu-cache.h:1479:24: warning: ‘baseline_cache::m_bandwidth_management’ will be initialized after [-Wreorder]
+ 1479 |   bandwidth_management m_bandwidth_management;
+      |                        ^~~~~~~~~~~~~~~~~~~~~~
+../../libcuda/../src/cuda-sim/../gpgpu-sim/gpu-cache.h:1399:19: warning:   ‘cache_gpu_level baseline_cache::m_level’ [-Wreorder]
+ 1399 |   cache_gpu_level m_level;
+      |                   ^~~~~~~
+../../libcuda/../src/cuda-sim/../gpgpu-sim/gpu-cache.h:1282:3: warning:   when initialized here [-Wreorder]
+ 1282 |   baseline_cache(const char *name, cache_config &config, int core_id,
+      |   ^~~~~~~~~~~~~~
+In file included from ../gpgpu-sim/shader.h:54,
+                 from cuda-sim.h:37,
+                 from cuda-sim.cc:33:
+../gpgpu-sim/gpu-cache.h: In constructor ‘baseline_cache::baseline_cache(const char*, cache_config&, int, int, mem_fetch_interface*, mem_fetch_status, cache_gpu_level, gpgpu_sim*)’:
+../gpgpu-sim/gpu-cache.h:1479:24: warning: ‘baseline_cache::m_bandwidth_management’ will be initialized after [-Wreorder]
+ 1479 |   bandwidth_management m_bandwidth_management;
+      |                        ^~~~~~~~~~~~~~~~~~~~~~
+../gpgpu-sim/gpu-cache.h:1399:19: warning:   ‘cache_gpu_level baseline_cache::m_level’ [-Wreorder]
+ 1399 |   cache_gpu_level m_level;
+      |                   ^~~~~~~
+../gpgpu-sim/gpu-cache.h:1282:3: warning:   when initialized here [-Wreorder]
+ 1282 |   baseline_cache(const char *name, cache_config &config, int core_id,
+      |   ^~~~~~~~~~~~~~
+In file included from ../gpgpu-sim/gpu-sim.h:44,
+                 from instructions.cc:52:
+../gpgpu-sim/gpu-cache.h: In constructor ‘baseline_cache::baseline_cache(const char*, cache_config&, int, int, mem_fetch_interface*, mem_fetch_status, cache_gpu_level, gpgpu_sim*)’:
+../gpgpu-sim/gpu-cache.h:1479:24: warning: ‘baseline_cache::m_bandwidth_management’ will be initialized after [-Wreorder]
+ 1479 |   bandwidth_management m_bandwidth_management;
+      |                        ^~~~~~~~~~~~~~~~~~~~~~
+../gpgpu-sim/gpu-cache.h:1399:19: warning:   ‘cache_gpu_level baseline_cache::m_level’ [-Wreorder]
+ 1399 |   cache_gpu_level m_level;
+      |                   ^~~~~~~
+../gpgpu-sim/gpu-cache.h:1282:3: warning:   when initialized here [-Wreorder]
+ 1282 |   baseline_cache(const char *name, cache_config &config, int core_id,
+      |   ^~~~~~~~~~~~~~
+In file included from ../../libcuda/../src/cuda-sim/../gpgpu-sim/shader.h:54,
+                 from ../../libcuda/../src/cuda-sim/cuda-sim.h:37,
+                 from ../../libcuda/gpgpu_context.h:3,
+                 from ptx_sim.cc:34:
+../../libcuda/../src/cuda-sim/../gpgpu-sim/gpu-cache.h: In constructor ‘baseline_cache::baseline_cache(const char*, cache_config&, int, int, mem_fetch_interface*, mem_fetch_status, cache_gpu_level, gpgpu_sim*)’:
+../../libcuda/../src/cuda-sim/../gpgpu-sim/gpu-cache.h:1479:24: warning: ‘baseline_cache::m_bandwidth_management’ will be initialized after [-Wreorder]
+ 1479 |   bandwidth_management m_bandwidth_management;
+      |                        ^~~~~~~~~~~~~~~~~~~~~~
+../../libcuda/../src/cuda-sim/../gpgpu-sim/gpu-cache.h:1399:19: warning:   ‘cache_gpu_level baseline_cache::m_level’ [-Wreorder]
+ 1399 |   cache_gpu_level m_level;
+      |                   ^~~~~~~
+../../libcuda/../src/cuda-sim/../gpgpu-sim/gpu-cache.h:1282:3: warning:   when initialized here [-Wreorder]
+ 1282 |   baseline_cache(const char *name, cache_config &config, int core_id,
+      |   ^~~~~~~~~~~~~~
+In file included from ../../libcuda/../src/cuda-sim/../gpgpu-sim/shader.h:54,
+                 from ../../libcuda/../src/cuda-sim/cuda-sim.h:37,
+                 from ../../libcuda/gpgpu_context.h:3,
+                 from ptx_ir.cc:45:
+../../libcuda/../src/cuda-sim/../gpgpu-sim/gpu-cache.h: In constructor ‘baseline_cache::baseline_cache(const char*, cache_config&, int, int, mem_fetch_interface*, mem_fetch_status, cache_gpu_level, gpgpu_sim*)’:
+../../libcuda/../src/cuda-sim/../gpgpu-sim/gpu-cache.h:1479:24: warning: ‘baseline_cache::m_bandwidth_management’ will be initialized after [-Wreorder]
+ 1479 |   bandwidth_management m_bandwidth_management;
+      |                        ^~~~~~~~~~~~~~~~~~~~~~
+../../libcuda/../src/cuda-sim/../gpgpu-sim/gpu-cache.h:1399:19: warning:   ‘cache_gpu_level baseline_cache::m_level’ [-Wreorder]
+ 1399 |   cache_gpu_level m_level;
+      |                   ^~~~~~~
+../../libcuda/../src/cuda-sim/../gpgpu-sim/gpu-cache.h:1282:3: warning:   when initialized here [-Wreorder]
+ 1282 |   baseline_cache(const char *name, cache_config &config, int core_id,
+      |   ^~~~~~~~~~~~~~
+instructions.cc: In member function ‘void ptx_thread_info::print_reg_thread(char*)’:
+instructions.cc:203:19: warning: format ‘%llu’ expects argument of type ‘long long unsigned int’, but argument 4 has type ‘const ptx_reg_t’ [-Wformat=]
+  203 |       fprintf(fp, "%s %llu %s %d\n", name.c_str(), it->second, dec.c_str(),
+      |                   ^~~~~~~~~~~~~~~~~                ~~~~~~~~~~
+      |                                                        |
+      |                                                        const ptx_reg_t
+ptx_loader.cc: In member function ‘void gpgpu_context::gpgpu_ptxinfo_load_from_string(const char*, unsigned int, unsigned int, int)’:
+ptx_loader.cc:512:41: warning: ‘info’ directive output may be truncated writing 4 bytes into a region of size between 1 and 1024 [-Wformat-truncation=]
+  512 |     snprintf(tempfile_ptxinfo, 1024, "%sinfo", fname);
+      |                                         ^~~~
+In file included from /usr/include/stdio.h:894,
+                 from /usr/include/c++/11/cstdio:42,
+                 from /usr/include/c++/11/ext/string_conversions.h:43,
+                 from /usr/include/c++/11/bits/basic_string.h:6608,
+                 from /usr/include/c++/11/string:55,
+                 from ptx_loader.h:31,
+                 from ptx_loader.cc:29:
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:71:35: note: ‘__builtin___snprintf_chk’ output between 5 and 1028 bytes into a destination of size 1024
+   71 |   return __builtin___snprintf_chk (__s, __n, __USE_FORTIFY_LEVEL - 1,
+      |          ~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   72 |                                    __glibc_objsize (__s), __fmt,
+      |                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   73 |                                    __va_arg_pack ());
+      |                                    ~~~~~~~~~~~~~~~~~
+ptx_loader.cc:527:45: warning: ‘%s’ directive output may be truncated writing up to 1023 bytes into a region of size 991 [-Wformat-truncation=]
+  527 |         "$CUDA_INSTALL_PATH/bin/ptxas %s -v %s --output-file  /dev/null 2> %s",
+      |                                             ^~
+  528 |         extra_flags, fname2, tempfile_ptxinfo);
+      |                      ~~~~~~                  
+In file included from /usr/include/stdio.h:894,
+                 from /usr/include/c++/11/cstdio:42,
+                 from /usr/include/c++/11/ext/string_conversions.h:43,
+                 from /usr/include/c++/11/bits/basic_string.h:6608,
+                 from /usr/include/c++/11/string:55,
+                 from ptx_loader.h:31,
+                 from ptx_loader.cc:29:
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:71:35: note: ‘__builtin___snprintf_chk’ output 63 or more bytes (assuming 2109) into a destination of size 1024
+   71 |   return __builtin___snprintf_chk (__s, __n, __USE_FORTIFY_LEVEL - 1,
+      |          ~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   72 |                                    __glibc_objsize (__s), __fmt,
+      |                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   73 |                                    __va_arg_pack ());
+      |                                    ~~~~~~~~~~~~~~~~~
+ptx_loader.cc:421:41: warning: ‘info’ directive output may be truncated writing 4 bytes into a region of size between 1 and 1024 [-Wformat-truncation=]
+  421 |     snprintf(tempfile_ptxinfo, 1024, "%sinfo", fname);
+      |                                         ^~~~
+In file included from /usr/include/stdio.h:894,
+                 from /usr/include/c++/11/cstdio:42,
+                 from /usr/include/c++/11/ext/string_conversions.h:43,
+                 from /usr/include/c++/11/bits/basic_string.h:6608,
+                 from /usr/include/c++/11/string:55,
+                 from ptx_loader.h:31,
+                 from ptx_loader.cc:29:
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:71:35: note: ‘__builtin___snprintf_chk’ output between 5 and 1028 bytes into a destination of size 1024
+   71 |   return __builtin___snprintf_chk (__s, __n, __USE_FORTIFY_LEVEL - 1,
+      |          ~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   72 |                                    __glibc_objsize (__s), __fmt,
+      |                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   73 |                                    __va_arg_pack ());
+      |                                    ~~~~~~~~~~~~~~~~~
+ptx_loader.cc:444:56: warning: ‘%s’ directive output may be truncated writing up to 1023 bytes into a region of size 985 [-Wformat-truncation=]
+  444 |              "$PTXAS_CUDA_INSTALL_PATH/bin/ptxas %s -v %s --output-file  "
+      |                                                        ^~
+  445 |              "/dev/null 2> %s",
+  446 |              extra_flags, fname2, tempfile_ptxinfo);
+      |                           ~~~~~~                        
+In file included from /usr/include/stdio.h:894,
+                 from /usr/include/c++/11/cstdio:42,
+                 from /usr/include/c++/11/ext/string_conversions.h:43,
+                 from /usr/include/c++/11/bits/basic_string.h:6608,
+                 from /usr/include/c++/11/string:55,
+                 from ptx_loader.h:31,
+                 from ptx_loader.cc:29:
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:71:35: note: ‘__builtin___snprintf_chk’ output 69 or more bytes (assuming 2115) into a destination of size 1024
+   71 |   return __builtin___snprintf_chk (__s, __n, __USE_FORTIFY_LEVEL - 1,
+      |          ~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   72 |                                    __glibc_objsize (__s), __fmt,
+      |                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   73 |                                    __va_arg_pack ());
+      |                                    ~~~~~~~~~~~~~~~~~
+ptx_loader.cc:463:54: warning: ‘%s’ directive output may be truncated writing up to 1023 bytes into a region of size 991 [-Wformat-truncation=]
+  463 |                  "$CUDA_INSTALL_PATH/bin/ptxas %s -v %s --output-file  "
+      |                                                      ^~
+  464 |                  "/dev/null 2> %s",
+  465 |                  extra_flags, fname2, tempfile_ptxinfo);
+      |                               ~~~~~~                  
+In file included from /usr/include/stdio.h:894,
+                 from /usr/include/c++/11/cstdio:42,
+                 from /usr/include/c++/11/ext/string_conversions.h:43,
+                 from /usr/include/c++/11/bits/basic_string.h:6608,
+                 from /usr/include/c++/11/string:55,
+                 from ptx_loader.h:31,
+                 from ptx_loader.cc:29:
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:71:35: note: ‘__builtin___snprintf_chk’ output 63 or more bytes (assuming 2109) into a destination of size 1024
+   71 |   return __builtin___snprintf_chk (__s, __n, __USE_FORTIFY_LEVEL - 1,
+      |          ~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   72 |                                    __glibc_objsize (__s), __fmt,
+      |                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   73 |                                    __va_arg_pack ());
+      |                                    ~~~~~~~~~~~~~~~~~
+ptx_loader.cc:575:42: warning: ‘%s’ directive output may be truncated writing up to 1023 bytes into a region of size 1018 [-Wformat-truncation=]
+  575 |       snprintf(commandline, 1024, "rm -f %s %s %s", fname, fname2,
+      |                                          ^~         ~~~~~
+In file included from /usr/include/stdio.h:894,
+                 from /usr/include/c++/11/cstdio:42,
+                 from /usr/include/c++/11/ext/string_conversions.h:43,
+                 from /usr/include/c++/11/bits/basic_string.h:6608,
+                 from /usr/include/c++/11/string:55,
+                 from ptx_loader.h:31,
+                 from ptx_loader.cc:29:
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:71:35: note: ‘__builtin___snprintf_chk’ output between 9 and 3078 bytes into a destination of size 1024
+   71 |   return __builtin___snprintf_chk (__s, __n, __USE_FORTIFY_LEVEL - 1,
+      |          ~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   72 |                                    __glibc_objsize (__s), __fmt,
+      |                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   73 |                                    __va_arg_pack ());
+      |                                    ~~~~~~~~~~~~~~~~~
+ptx_loader.cc:572:42: warning: ‘%s’ directive output may be truncated writing up to 1023 bytes into a region of size 1018 [-Wformat-truncation=]
+  572 |       snprintf(commandline, 1024, "rm -f %s %s %s", fname, fname2,
+      |                                          ^~         ~~~~~
+In file included from /usr/include/stdio.h:894,
+                 from /usr/include/c++/11/cstdio:42,
+                 from /usr/include/c++/11/ext/string_conversions.h:43,
+                 from /usr/include/c++/11/bits/basic_string.h:6608,
+                 from /usr/include/c++/11/string:55,
+                 from ptx_loader.h:31,
+                 from ptx_loader.cc:29:
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:71:35: note: ‘__builtin___snprintf_chk’ output between 9 and 3078 bytes into a destination of size 1024
+   71 |   return __builtin___snprintf_chk (__s, __n, __USE_FORTIFY_LEVEL - 1,
+      |          ~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   72 |                                    __glibc_objsize (__s), __fmt,
+      |                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   73 |                                    __va_arg_pack ());
+      |                                    ~~~~~~~~~~~~~~~~~
+ptx_loader.cc: In member function ‘char* ptxinfo_data::gpgpu_ptx_sim_convert_ptx_and_sass_to_ptxplus(std::string, std::string, std::string)’:
+ptx_loader.cc:125:43: warning: ‘%s’ directive output may be truncated writing up to 1023 bytes into a region of size 941 [-Wformat-truncation=]
+  125 |            "cuobjdump_to_ptxplus %s %s %s %s",
+      |                                           ^~
+  126 |            ptxfilename.c_str(), sassfilename.c_str(), elffilename.c_str(),
+  127 |            fname_ptxplus);
+      |            ~~~~~~~~~~~~~                   
+In file included from /usr/include/stdio.h:894,
+                 from /usr/include/c++/11/cstdio:42,
+                 from /usr/include/c++/11/ext/string_conversions.h:43,
+                 from /usr/include/c++/11/bits/basic_string.h:6608,
+                 from /usr/include/c++/11/string:55,
+                 from ptx_loader.h:31,
+                 from ptx_loader.cc:29:
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:71:35: note: ‘__builtin___snprintf_chk’ output 84 or more bytes (assuming 1107) into a destination of size 1024
+   71 |   return __builtin___snprintf_chk (__s, __n, __USE_FORTIFY_LEVEL - 1,
+      |          ~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   72 |                                    __glibc_objsize (__s), __fmt,
+      |                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   73 |                                    __va_arg_pack ());
+      |                                    ~~~~~~~~~~~~~~~~~
+ptx_loader.cc:152:43: warning: ‘%s’ directive output may be truncated writing up to 1023 bytes into a region of size 1018 [-Wformat-truncation=]
+  152 |     snprintf(rm_commandline, 1024, "rm -f %s", fname_ptxplus);
+      |                                           ^~   ~~~~~~~~~~~~~
+In file included from /usr/include/stdio.h:894,
+                 from /usr/include/c++/11/cstdio:42,
+                 from /usr/include/c++/11/ext/string_conversions.h:43,
+                 from /usr/include/c++/11/bits/basic_string.h:6608,
+                 from /usr/include/c++/11/string:55,
+                 from ptx_loader.h:31,
+                 from ptx_loader.cc:29:
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:71:35: note: ‘__builtin___snprintf_chk’ output between 7 and 1030 bytes into a destination of size 1024
+   71 |   return __builtin___snprintf_chk (__s, __n, __USE_FORTIFY_LEVEL - 1,
+      |          ~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   72 |                                    __glibc_objsize (__s), __fmt,
+      |                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   73 |                                    __va_arg_pack ());
+      |                                    ~~~~~~~~~~~~~~~~~
+ar rcs /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/cuda-sim/libgpgpu_ptx_sim.a /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/cuda-sim/ptx.tab.o /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/cuda-sim/lex.ptx_.o /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/cuda-sim/ptxinfo.tab.o /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/cuda-sim/lex.ptxinfo_.o /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/cuda-sim/ptx_parser.o /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/cuda-sim/ptx_loader.o /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/cuda-sim/cuda_device_printf.o /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/cuda-sim/instructions.o /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/cuda-sim/cuda-sim.o /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/cuda-sim/ptx_ir.o /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/cuda-sim/ptx_sim.o  /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/cuda-sim/memory.o /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/cuda-sim/ptx-stats.o /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/cuda-sim/decuda_pred_table/decuda_pred_table.o /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/cuda-sim/ptx.tab.o /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/cuda-sim/lex.ptx_.o /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/cuda-sim/ptxinfo.tab.o /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/cuda-sim/lex.ptxinfo_.o /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/cuda-sim/cuda_device_runtime.o
+make[2]: Leaving directory '/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src/cuda-sim'
+make -C ./src/gpgpu-sim/ depend
+make -C ./libcuda/ depend
+make[2]: Entering directory '/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src/gpgpu-sim'
+make -C ./cuobjdump_to_ptxplus/ depend
+make[2]: Entering directory '/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/libcuda'
+make[2]: Entering directory '/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/cuobjdump_to_ptxplus'
+touch /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/cuobjdump_to_ptxplus/Makefile.makedepend
+makedepend -f/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/cuobjdump_to_ptxplus/Makefile.makedepend cuobjdumpInst.cc cuobjdumpInstList.cc cuobjdump_to_ptxplus.cc 2> /dev/null
+make[2]: Leaving directory '/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/cuobjdump_to_ptxplus'
+make -C ./cuobjdump_to_ptxplus/
+make[2]: Entering directory '/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/cuobjdump_to_ptxplus'
+:
+:
+:
+make[2]: Leaving directory '/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/cuobjdump_to_ptxplus'
+touch /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/libcuda/Makefile.makedepend
+makedepend -f/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/libcuda/Makefile.makedepend -p/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/libcuda/ cuda_runtime_api.cc 2> /dev/null
+touch /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/gpgpu-sim/Makefile.makedepend
+makedepend -f/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/gpgpu-sim/Makefile.makedepend -p/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/gpgpu-sim/ addrdec.cc dram.cc dram_sched.cc gpu-cache.cc gpu-misc.cc gpu-sim.cc hashing.cc histogram.cc icnt_wrapper.cc l1_tlb.cc l2cache.cc l2_tlb.cc local_interconnect.cc mem_fetch.cc mem_latency_stat.cc pagewalkcache.cc power_interface.cc power_stat.cc ptw.cc scoreboard.cc shader.cc stack.cc stat-tool.cc traffic_breakdown.cc visualizer.cc 2> /dev/null
+make[2]: 'depend' is up to date.
+make[2]: Leaving directory '/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/libcuda'
+make -C ./libcuda/
+make[2]: Entering directory '/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/libcuda'
+make[2]: 'depend' is up to date.
+make[2]: Leaving directory '/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src/gpgpu-sim'
+make -C ./src/gpgpu-sim/
+make[2]: Entering directory '/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src/gpgpu-sim'
+touch /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/libcuda/Makefile.makedepend
+makedepend -f/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/libcuda/Makefile.makedepend -p/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/libcuda/ cuda_runtime_api.cc 2> /dev/null
+g++  -std=c++0x -O3 -g -Wall -Wno-unused-function -Wno-sign-compare -fPIC  -DCUDART_VERSION=12020 -I./ -I/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/libcuda -I/usr/local/cuda-12.2//include  -c cuda_runtime_api.cc -o /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/libcuda/cuda_runtime_api.o
+:
+touch /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/gpgpu-sim/Makefile.makedepend
+makedepend -f/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/gpgpu-sim/Makefile.makedepend -p/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/gpgpu-sim/ addrdec.cc dram.cc dram_sched.cc gpu-cache.cc gpu-misc.cc gpu-sim.cc hashing.cc histogram.cc icnt_wrapper.cc l1_tlb.cc l2cache.cc l2_tlb.cc local_interconnect.cc mem_fetch.cc mem_latency_stat.cc pagewalkcache.cc power_interface.cc power_stat.cc ptw.cc scoreboard.cc shader.cc stack.cc stat-tool.cc traffic_breakdown.cc visualizer.cc 2> /dev/null
+g++  -O3 -g3 -fPIC -DCUDART_VERSION=12020 -Wall -DTRACING_ON=1 -std=c++0x -I/usr/local/cuda-12.2//include -I/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src/accelwattch/ -DGPGPUSIM_POWER_MODEL -o /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/gpgpu-sim/addrdec.o -c addrdec.cc
+g++  -O3 -g3 -fPIC -DCUDART_VERSION=12020 -Wall -DTRACING_ON=1 -std=c++0x -I/usr/local/cuda-12.2//include -I/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src/accelwattch/ -DGPGPUSIM_POWER_MODEL -o /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/gpgpu-sim/dram.o -c dram.cc
+g++  -O3 -g3 -fPIC -DCUDART_VERSION=12020 -Wall -DTRACING_ON=1 -std=c++0x -I/usr/local/cuda-12.2//include -I/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src/accelwattch/ -DGPGPUSIM_POWER_MODEL -o /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/gpgpu-sim/dram_sched.o -c dram_sched.cc
+g++  -O3 -g3 -fPIC -DCUDART_VERSION=12020 -Wall -DTRACING_ON=1 -std=c++0x -I/usr/local/cuda-12.2//include -I/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src/accelwattch/ -DGPGPUSIM_POWER_MODEL -o /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/gpgpu-sim/gpu-cache.o -c gpu-cache.cc
+g++  -O3 -g3 -fPIC -DCUDART_VERSION=12020 -Wall -DTRACING_ON=1 -std=c++0x -I/usr/local/cuda-12.2//include -I/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src/accelwattch/ -DGPGPUSIM_POWER_MODEL -o /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/gpgpu-sim/gpu-sim.o -c gpu-sim.cc
+g++  -O3 -g3 -fPIC -DCUDART_VERSION=12020 -Wall -DTRACING_ON=1 -std=c++0x -I/usr/local/cuda-12.2//include -I/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src/accelwattch/ -DGPGPUSIM_POWER_MODEL -o /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/gpgpu-sim/l1_tlb.o -c l1_tlb.cc
+g++  -O3 -g3 -fPIC -DCUDART_VERSION=12020 -Wall -DTRACING_ON=1 -std=c++0x -I/usr/local/cuda-12.2//include -I/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src/accelwattch/ -DGPGPUSIM_POWER_MODEL -o /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/gpgpu-sim/l2cache.o -c l2cache.cc
+g++  -O3 -g3 -fPIC -DCUDART_VERSION=12020 -Wall -DTRACING_ON=1 -std=c++0x -I/usr/local/cuda-12.2//include -I/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src/accelwattch/ -DGPGPUSIM_POWER_MODEL -o /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/gpgpu-sim/mem_fetch.o -c mem_fetch.cc
+g++  -O3 -g3 -fPIC -DCUDART_VERSION=12020 -Wall -DTRACING_ON=1 -std=c++0x -I/usr/local/cuda-12.2//include -I/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src/accelwattch/ -DGPGPUSIM_POWER_MODEL -o /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/gpgpu-sim/mem_latency_stat.o -c mem_latency_stat.cc
+g++  -O3 -g3 -fPIC -DCUDART_VERSION=12020 -Wall -DTRACING_ON=1 -std=c++0x -I/usr/local/cuda-12.2//include -I/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src/accelwattch/ -DGPGPUSIM_POWER_MODEL -o /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/gpgpu-sim/power_interface.o -c power_interface.cc
+g++  -O3 -g3 -fPIC -DCUDART_VERSION=12020 -Wall -DTRACING_ON=1 -std=c++0x -I/usr/local/cuda-12.2//include -I/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src/accelwattch/ -DGPGPUSIM_POWER_MODEL -o /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/gpgpu-sim/power_stat.o -c power_stat.cc
+g++  -O3 -g3 -fPIC -DCUDART_VERSION=12020 -Wall -DTRACING_ON=1 -std=c++0x -I/usr/local/cuda-12.2//include -I/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src/accelwattch/ -DGPGPUSIM_POWER_MODEL -o /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/gpgpu-sim/scoreboard.o -c scoreboard.cc
+g++  -O3 -g3 -fPIC -DCUDART_VERSION=12020 -Wall -DTRACING_ON=1 -std=c++0x -I/usr/local/cuda-12.2//include -I/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src/accelwattch/ -DGPGPUSIM_POWER_MODEL -o /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/gpgpu-sim/shader.o -c shader.cc
+g++  -O3 -g3 -fPIC -DCUDART_VERSION=12020 -Wall -DTRACING_ON=1 -std=c++0x -I/usr/local/cuda-12.2//include -I/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src/accelwattch/ -DGPGPUSIM_POWER_MODEL -o /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/gpgpu-sim/visualizer.o -c visualizer.cc
+In file included from cuda_runtime_api.cc:128:
+/usr/local/cuda-12.2//include/host_defines.h:54:2: warning: #warning "host_defines.h is an internal header file and must not be used directly.  This file will be removed in a future CUDA release.  Please use cuda_runtime_api.h or cuda_runtime.h instead." [-Wcpp]
+   54 | #warning "host_defines.h is an internal header file and must not be used directly.  This file will be removed in a future CUDA release.  Please use cuda_runtime_api.h or cuda_runtime.h instead."
+      |  ^~~~~~~
+In file included from l1_tlb.h:11,
+                 from l1_tlb.cc:1:
+gpu-cache.h: In constructor ‘baseline_cache::baseline_cache(const char*, cache_config&, int, int, mem_fetch_interface*, mem_fetch_status, cache_gpu_level, gpgpu_sim*)’:
+gpu-cache.h:1479:24: warning: ‘baseline_cache::m_bandwidth_management’ will be initialized after [-Wreorder]
+ 1479 |   bandwidth_management m_bandwidth_management;
+      |                        ^~~~~~~~~~~~~~~~~~~~~~
+gpu-cache.h:1399:19: warning:   ‘cache_gpu_level baseline_cache::m_level’ [-Wreorder]
+ 1399 |   cache_gpu_level m_level;
+      |                   ^~~~~~~
+gpu-cache.h:1282:3: warning:   when initialized here [-Wreorder]
+ 1282 |   baseline_cache(const char *name, cache_config &config, int core_id,
+      |   ^~~~~~~~~~~~~~
+In file included from gpu-cache.cc:33:
+gpu-cache.h: In constructor ‘baseline_cache::baseline_cache(const char*, cache_config&, int, int, mem_fetch_interface*, mem_fetch_status, cache_gpu_level, gpgpu_sim*)’:
+gpu-cache.h:1479:24: warning: ‘baseline_cache::m_bandwidth_management’ will be initialized after [-Wreorder]
+ 1479 |   bandwidth_management m_bandwidth_management;
+      |                        ^~~~~~~~~~~~~~~~~~~~~~
+gpu-cache.h:1399:19: warning:   ‘cache_gpu_level baseline_cache::m_level’ [-Wreorder]
+ 1399 |   cache_gpu_level m_level;
+      |                   ^~~~~~~
+gpu-cache.h:1282:3: warning:   when initialized here [-Wreorder]
+ 1282 |   baseline_cache(const char *name, cache_config &config, int core_id,
+      |   ^~~~~~~~~~~~~~
+In file included from gpu-sim.h:44,
+                 from mem_fetch.cc:30:
+gpu-cache.h: In constructor ‘baseline_cache::baseline_cache(const char*, cache_config&, int, int, mem_fetch_interface*, mem_fetch_status, cache_gpu_level, gpgpu_sim*)’:
+gpu-cache.h:1479:24: warning: ‘baseline_cache::m_bandwidth_management’ will be initialized after [-Wreorder]
+ 1479 |   bandwidth_management m_bandwidth_management;
+      |                        ^~~~~~~~~~~~~~~~~~~~~~
+gpu-cache.h:1399:19: warning:   ‘cache_gpu_level baseline_cache::m_level’ [-Wreorder]
+ 1399 |   cache_gpu_level m_level;
+      |                   ^~~~~~~
+gpu-cache.h:1282:3: warning:   when initialized here [-Wreorder]
+ 1282 |   baseline_cache(const char *name, cache_config &config, int core_id,
+      |   ^~~~~~~~~~~~~~
+In file included from gpu-sim.h:44,
+                 from power_stat.h:37,
+                 from power_stat.cc:32:
+gpu-cache.h: In constructor ‘baseline_cache::baseline_cache(const char*, cache_config&, int, int, mem_fetch_interface*, mem_fetch_status, cache_gpu_level, gpgpu_sim*)’:
+gpu-cache.h:1479:24: warning: ‘baseline_cache::m_bandwidth_management’ will be initialized after [-Wreorder]
+ 1479 |   bandwidth_management m_bandwidth_management;
+      |                        ^~~~~~~~~~~~~~~~~~~~~~
+gpu-cache.h:1399:19: warning:   ‘cache_gpu_level baseline_cache::m_level’ [-Wreorder]
+ 1399 |   cache_gpu_level m_level;
+      |                   ^~~~~~~
+gpu-cache.h:1282:3: warning:   when initialized here [-Wreorder]
+ 1282 |   baseline_cache(const char *name, cache_config &config, int core_id,
+      |   ^~~~~~~~~~~~~~
+In file included from gpu-sim.h:44,
+                 from power_interface.h:35,
+                 from power_interface.cc:32:
+gpu-cache.h: In constructor ‘baseline_cache::baseline_cache(const char*, cache_config&, int, int, mem_fetch_interface*, mem_fetch_status, cache_gpu_level, gpgpu_sim*)’:
+gpu-cache.h:1479:24: warning: ‘baseline_cache::m_bandwidth_management’ will be initialized after [-Wreorder]
+ 1479 |   bandwidth_management m_bandwidth_management;
+      |                        ^~~~~~~~~~~~~~~~~~~~~~
+gpu-cache.h:1399:19: warning:   ‘cache_gpu_level baseline_cache::m_level’ [-Wreorder]
+ 1399 |   cache_gpu_level m_level;
+      |                   ^~~~~~~
+gpu-cache.h:1282:3: warning:   when initialized here [-Wreorder]
+ 1282 |   baseline_cache(const char *name, cache_config &config, int core_id,
+      |   ^~~~~~~~~~~~~~
+In file included from gpu-sim.h:44,
+                 from visualizer.cc:32:
+gpu-cache.h: In constructor ‘baseline_cache::baseline_cache(const char*, cache_config&, int, int, mem_fetch_interface*, mem_fetch_status, cache_gpu_level, gpgpu_sim*)’:
+gpu-cache.h:1479:24: warning: ‘baseline_cache::m_bandwidth_management’ will be initialized after [-Wreorder]
+ 1479 |   bandwidth_management m_bandwidth_management;
+      |                        ^~~~~~~~~~~~~~~~~~~~~~
+gpu-cache.h:1399:19: warning:   ‘cache_gpu_level baseline_cache::m_level’ [-Wreorder]
+ 1399 |   cache_gpu_level m_level;
+      |                   ^~~~~~~
+gpu-cache.h:1282:3: warning:   when initialized here [-Wreorder]
+ 1282 |   baseline_cache(const char *name, cache_config &config, int core_id,
+      |   ^~~~~~~~~~~~~~
+In file included from gpu-sim.h:44,
+                 from addrdec.cc:33:
+gpu-cache.h: In constructor ‘baseline_cache::baseline_cache(const char*, cache_config&, int, int, mem_fetch_interface*, mem_fetch_status, cache_gpu_level, gpgpu_sim*)’:
+gpu-cache.h:1479:24: warning: ‘baseline_cache::m_bandwidth_management’ will be initialized after [-Wreorder]
+ 1479 |   bandwidth_management m_bandwidth_management;
+      |                        ^~~~~~~~~~~~~~~~~~~~~~
+gpu-cache.h:1399:19: warning:   ‘cache_gpu_level baseline_cache::m_level’ [-Wreorder]
+ 1399 |   cache_gpu_level m_level;
+      |                   ^~~~~~~
+gpu-cache.h:1282:3: warning:   when initialized here [-Wreorder]
+ 1282 |   baseline_cache(const char *name, cache_config &config, int core_id,
+      |   ^~~~~~~~~~~~~~
+In file included from gpu-sim.h:44,
+                 from gpu-sim.cc:33:
+gpu-cache.h: In constructor ‘baseline_cache::baseline_cache(const char*, cache_config&, int, int, mem_fetch_interface*, mem_fetch_status, cache_gpu_level, gpgpu_sim*)’:
+gpu-cache.h:1479:24: warning: ‘baseline_cache::m_bandwidth_management’ will be initialized after [-Wreorder]
+ 1479 |   bandwidth_management m_bandwidth_management;
+      |                        ^~~~~~~~~~~~~~~~~~~~~~
+gpu-cache.h:1399:19: warning:   ‘cache_gpu_level baseline_cache::m_level’ [-Wreorder]
+ 1399 |   cache_gpu_level m_level;
+      |                   ^~~~~~~
+gpu-cache.h:1282:3: warning:   when initialized here [-Wreorder]
+ 1282 |   baseline_cache(const char *name, cache_config &config, int core_id,
+      |   ^~~~~~~~~~~~~~
+In file included from gpu-sim.h:44,
+                 from dram_sched.h:36,
+                 from dram_sched.cc:29:
+gpu-cache.h: In constructor ‘baseline_cache::baseline_cache(const char*, cache_config&, int, int, mem_fetch_interface*, mem_fetch_status, cache_gpu_level, gpgpu_sim*)’:
+gpu-cache.h:1479:24: warning: ‘baseline_cache::m_bandwidth_management’ will be initialized after [-Wreorder]
+ 1479 |   bandwidth_management m_bandwidth_management;
+      |                        ^~~~~~~~~~~~~~~~~~~~~~
+gpu-cache.h:1399:19: warning:   ‘cache_gpu_level baseline_cache::m_level’ [-Wreorder]
+ 1399 |   cache_gpu_level m_level;
+      |                   ^~~~~~~
+gpu-cache.h:1282:3: warning:   when initialized here [-Wreorder]
+ 1282 |   baseline_cache(const char *name, cache_config &config, int core_id,
+      |   ^~~~~~~~~~~~~~
+In file included from gpu-sim.h:44,
+                 from dram_sched.h:36,
+                 from dram.cc:34:
+gpu-cache.h: In constructor ‘baseline_cache::baseline_cache(const char*, cache_config&, int, int, mem_fetch_interface*, mem_fetch_status, cache_gpu_level, gpgpu_sim*)’:
+gpu-cache.h:1479:24: warning: ‘baseline_cache::m_bandwidth_management’ will be initialized after [-Wreorder]
+ 1479 |   bandwidth_management m_bandwidth_management;
+      |                        ^~~~~~~~~~~~~~~~~~~~~~
+gpu-cache.h:1399:19: warning:   ‘cache_gpu_level baseline_cache::m_level’ [-Wreorder]
+ 1399 |   cache_gpu_level m_level;
+      |                   ^~~~~~~
+gpu-cache.h:1282:3: warning:   when initialized here [-Wreorder]
+ 1282 |   baseline_cache(const char *name, cache_config &config, int core_id,
+      |   ^~~~~~~~~~~~~~
+In file included from l2cache.cc:43:
+gpu-cache.h: In constructor ‘baseline_cache::baseline_cache(const char*, cache_config&, int, int, mem_fetch_interface*, mem_fetch_status, cache_gpu_level, gpgpu_sim*)’:
+gpu-cache.h:1479:24: warning: ‘baseline_cache::m_bandwidth_management’ will be initialized after [-Wreorder]
+ 1479 |   bandwidth_management m_bandwidth_management;
+      |                        ^~~~~~~~~~~~~~~~~~~~~~
+gpu-cache.h:1399:19: warning:   ‘cache_gpu_level baseline_cache::m_level’ [-Wreorder]
+ 1399 |   cache_gpu_level m_level;
+      |                   ^~~~~~~
+gpu-cache.h:1282:3: warning:   when initialized here [-Wreorder]
+ 1282 |   baseline_cache(const char *name, cache_config &config, int core_id,
+      |   ^~~~~~~~~~~~~~
+In file included from mem_latency_stat.cc:34:
+gpu-cache.h: In constructor ‘baseline_cache::baseline_cache(const char*, cache_config&, int, int, mem_fetch_interface*, mem_fetch_status, cache_gpu_level, gpgpu_sim*)’:
+gpu-cache.h:1479:24: warning: ‘baseline_cache::m_bandwidth_management’ will be initialized after [-Wreorder]
+ 1479 |   bandwidth_management m_bandwidth_management;
+      |                        ^~~~~~~~~~~~~~~~~~~~~~
+gpu-cache.h:1399:19: warning:   ‘cache_gpu_level baseline_cache::m_level’ [-Wreorder]
+ 1399 |   cache_gpu_level m_level;
+      |                   ^~~~~~~
+gpu-cache.h:1282:3: warning:   when initialized here [-Wreorder]
+ 1282 |   baseline_cache(const char *name, cache_config &config, int core_id,
+      |   ^~~~~~~~~~~~~~
+In file included from shader.h:54,
+                 from shader.cc:33:
+gpu-cache.h: In constructor ‘baseline_cache::baseline_cache(const char*, cache_config&, int, int, mem_fetch_interface*, mem_fetch_status, cache_gpu_level, gpgpu_sim*)’:
+gpu-cache.h:1479:24: warning: ‘baseline_cache::m_bandwidth_management’ will be initialized after [-Wreorder]
+ 1479 |   bandwidth_management m_bandwidth_management;
+      |                        ^~~~~~~~~~~~~~~~~~~~~~
+gpu-cache.h:1399:19: warning:   ‘cache_gpu_level baseline_cache::m_level’ [-Wreorder]
+ 1399 |   cache_gpu_level m_level;
+      |                   ^~~~~~~
+gpu-cache.h:1282:3: warning:   when initialized here [-Wreorder]
+ 1282 |   baseline_cache(const char *name, cache_config &config, int core_id,
+      |   ^~~~~~~~~~~~~~
+In file included from shader.h:54,
+                 from scoreboard.cc:31:
+gpu-cache.h: In constructor ‘baseline_cache::baseline_cache(const char*, cache_config&, int, int, mem_fetch_interface*, mem_fetch_status, cache_gpu_level, gpgpu_sim*)’:
+gpu-cache.h:1479:24: warning: ‘baseline_cache::m_bandwidth_management’ will be initialized after [-Wreorder]
+ 1479 |   bandwidth_management m_bandwidth_management;
+      |                        ^~~~~~~~~~~~~~~~~~~~~~
+gpu-cache.h:1399:19: warning:   ‘cache_gpu_level baseline_cache::m_level’ [-Wreorder]
+ 1399 |   cache_gpu_level m_level;
+      |                   ^~~~~~~
+gpu-cache.h:1282:3: warning:   when initialized here [-Wreorder]
+ 1282 |   baseline_cache(const char *name, cache_config &config, int core_id,
+      |   ^~~~~~~~~~~~~~
+In file included from ../src/cuda-sim/../gpgpu-sim/shader.h:54,
+                 from ../src/cuda-sim/cuda-sim.h:37,
+                 from cuda_runtime_api.cc:138:
+../src/cuda-sim/../gpgpu-sim/gpu-cache.h: In constructor ‘baseline_cache::baseline_cache(const char*, cache_config&, int, int, mem_fetch_interface*, mem_fetch_status, cache_gpu_level, gpgpu_sim*)’:
+../src/cuda-sim/../gpgpu-sim/gpu-cache.h:1479:24: warning: ‘baseline_cache::m_bandwidth_management’ will be initialized after [-Wreorder]
+ 1479 |   bandwidth_management m_bandwidth_management;
+      |                        ^~~~~~~~~~~~~~~~~~~~~~
+../src/cuda-sim/../gpgpu-sim/gpu-cache.h:1399:19: warning:   ‘cache_gpu_level baseline_cache::m_level’ [-Wreorder]
+ 1399 |   cache_gpu_level m_level;
+      |                   ^~~~~~~
+../src/cuda-sim/../gpgpu-sim/gpu-cache.h:1282:3: warning:   when initialized here [-Wreorder]
+ 1282 |   baseline_cache(const char *name, cache_config &config, int core_id,
+      |   ^~~~~~~~~~~~~~
+gpu-cache.cc: In member function ‘void cache_stats::print_stats(FILE*, long long unsigned int, const char*) const’:
+gpu-cache.cc:935:19: warning: comparison of integer expressions of different signedness: ‘long long unsigned int’ and ‘int’ [-Wsign-compare]
+  935 |     if ((streamID != -1) && (streamid != streamID)) continue;
+      |          ~~~~~~~~~^~~~~
+gpu-cache.cc: In member function ‘void cache_stats::print_fail_stats(FILE*, long long unsigned int, const char*) const’:
+gpu-cache.cc:967:19: warning: comparison of integer expressions of different signedness: ‘long long unsigned int’ and ‘int’ [-Wsign-compare]
+  967 |     if ((streamID != -1) && (streamid != streamID)) continue;
+      |          ~~~~~~~~~^~~~~
+shader.cc: In member function ‘virtual void shader_core_ctx::issue_warp(register_set&, const warp_inst_t*, const active_mask_t&, unsigned int, unsigned int)’:
+shader.cc:1106:23: warning: comparison of integer expressions of different signedness: ‘int’ and ‘unsigned int’ [-Wsign-compare]
+ 1106 |     for (int i = 0; i < end_group; i++) {
+      |                     ~~^~~~~~~~~~~
+shader.cc:1107:25: warning: comparison of integer expressions of different signedness: ‘int’ and ‘std::vector<warp_inst_t>::size_type’ {aka ‘long unsigned int’} [-Wsign-compare]
+ 1107 |       for (int j = 0; j < m_warp[warp_id]->m_ldgdepbar_buf[i].size(); j++) {
+      |                       ~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+shader.cc:1108:55: warning: comparison of integer expressions of different signedness: ‘address_type’ {aka ‘long long unsigned int’} and ‘int’ [-Wsign-compare]
+ 1108 |         if (m_warp[warp_id]->m_ldgdepbar_buf[i][j].pc != -1) {
+shader.cc: In member function ‘void shader_core_ctx::unset_depbar(const warp_inst_t&)’:
+shader.cc:1874:23: warning: comparison of integer expressions of different signedness: ‘int’ and ‘std::vector<std::vector<warp_inst_t> >::size_type’ {aka ‘long unsigned int’} [-Wsign-compare]
+ 1874 |     for (int i = 0; i < m_warp[inst.warp_id()]->m_ldgdepbar_buf.size(); i++) {
+      |                     ~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+shader.cc:1875:25: warning: comparison of integer expressions of different signedness: ‘int’ and ‘std::vector<warp_inst_t>::size_type’ {aka ‘long unsigned int’} [-Wsign-compare]
+ 1875 |       for (int j = 0; j < m_warp[inst.warp_id()]->m_ldgdepbar_buf[i].size();
+      |                       ~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+shader.cc:1890:23: warning: comparison of integer expressions of different signedness: ‘int’ and ‘unsigned int’ [-Wsign-compare]
+ 1890 |     for (int i = 0; i < end_group; i++) {
+      |                     ~~^~~~~~~~~~~
+shader.cc:1891:25: warning: comparison of integer expressions of different signedness: ‘int’ and ‘std::vector<warp_inst_t>::size_type’ {aka ‘long unsigned int’} [-Wsign-compare]
+ 1891 |       for (int j = 0; j < m_warp[inst.warp_id()]->m_ldgdepbar_buf[i].size();
+      |                       ~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+shader.cc:1893:62: warning: comparison of integer expressions of different signedness: ‘address_type’ {aka ‘long long unsigned int’} and ‘int’ [-Wsign-compare]
+ 1893 |         if (m_warp[inst.warp_id()]->m_ldgdepbar_buf[i][j].pc != -1) {
+shader.cc: In member function ‘bool ldst_unit::memory_cycle(warp_inst_t&, mem_stage_stall_type&, mem_stage_access_type&)’:
+shader.cc:2272:23: warning: unused variable ‘access’ [-Wunused-variable]
+ 2272 |   const mem_access_t &access = inst.accessq_back();
+      |                       ^~~~~~
+In file included from shader.cc:33:
+shader.h: In constructor ‘ldst_unit::ldst_unit(mem_fetch_interface*, shader_core_mem_fetch_allocator*, shader_core_ctx*, opndcoll_rfu_t*, Scoreboard*, const shader_core_config*, const memory_config*, shader_core_stats*, unsigned int, unsigned int, gpgpu_sim*)’:
+shader.h:1466:15: warning: ‘ldst_unit::m_next_wb’ will be initialized after [-Wreorder]
+ 1466 |   warp_inst_t m_next_wb;
+      |               ^~~~~~~~~
+shader.h:1446:14: warning:   ‘gpgpu_sim* ldst_unit::m_gpu’ [-Wreorder]
+ 1446 |   gpgpu_sim *m_gpu;
+      |              ^~~~~
+shader.cc:2632:1: warning:   when initialized here [-Wreorder]
+ 2632 | ldst_unit::ldst_unit(mem_fetch_interface *icnt,
+      | ^~~~~~~~~
+cuda_runtime_api.cc: In function ‘void __cudaRegisterFunctionSST(unsigned int, uint64_t, char*)’:
+cuda_runtime_api.cc:3932:32: warning: cast to pointer from integer of different size [-Wint-to-pointer-cast]
+ 3932 |   cudaRegisterFunctionInternal((void **)fatCubinHandle, (const char *)hostFun,
+      |                                ^~~~~~~~~~~~~~~~~~~~~~~
+cuda_runtime_api.cc:3933:57: warning: passing NULL to non-pointer argument 5 of ‘void cudaRegisterFunctionInternal(void**, const char*, char*, const char*, int, uint3*, uint3*, dim3*, dim3*, gpgpu_context*)’ [-Wconversion-null]
+ 3933 |                                (char *)deviceFun, NULL, NULL, NULL, NULL, NULL,
+      |                                                         ^~~~
+cuda_runtime_api.cc:810:39: note:   declared here
+  810 |                                   int thread_limit, uint3 *tid, uint3 *bid,
+      |                                   ~~~~^~~~~~~~~~~~
+cuda_runtime_api.cc: In function ‘cudaError_t cudaSetDeviceFlagsSST(int)’:
+cuda_runtime_api.cc:4110:72: warning: format ‘%p’ expects argument of type ‘void*’, but argument 3 has type ‘int’ [-Wformat=]
+ 4110 |       "GPGPU-Sim PTX: Execution warning: ignoring call to \"%s ( flag=%p)\"\n",
+      |                                                                       ~^
+      |                                                                        |
+      |                                                                        void*
+      |                                                                       %d
+ 4111 |       __my_func__, flags);
+      |                    ~~~~~                                                
+      |                    |
+      |                    int
+gpu-sim.cc: In member function ‘void sst_gpgpu_sim::SST_cycle()’:
+gpu-sim.cc:2364:32: warning: variable ‘sec’ set but not used [-Wunused-but-set-variable]
+ 2364 |     time_t days, hrs, minutes, sec;
+      |                                ^~~
+cuda_runtime_api.cc: In member function ‘void cuda_runtime_api::extract_ptx_files_using_cuobjdump_internal(CUctx_st*, std::string&)’:
+cuda_runtime_api.cc:3274:30: warning: ‘%s’ directive output may be truncated writing up to 1023 bytes into a region of size 922 [-Wformat-truncation=]
+ 3274 |            "awk '{$1=$1}1' > %s",
+      |                              ^~
+ 3275 |            app_binary.c_str(), ptx_list_file_name);
+      |                                ~~~~~~~~~~~~~~~~~~
+In file included from /usr/include/stdio.h:894,
+                 from cuda_runtime_api.cc:107:
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:71:35: note: ‘__builtin___snprintf_chk’ output 79 or more bytes (assuming 1102) into a destination of size 1000
+   71 |   return __builtin___snprintf_chk (__s, __n, __USE_FORTIFY_LEVEL - 1,
+      |          ~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   72 |                                    __glibc_objsize (__s), __fmt,
+      |                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   73 |                                    __va_arg_pack ());
+      |                                    ~~~~~~~~~~~~~~~~~
+echo /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/libcuda/cuda_runtime_api.o /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/libcuda/cuobjdump_lexer.o /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/libcuda/cuobjdump_parser.o
+/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/libcuda/cuda_runtime_api.o /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/libcuda/cuobjdump_lexer.o /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/libcuda/cuobjdump_parser.o
+ar rcs /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/libcuda/libcuda.a /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/libcuda/cuda_runtime_api.o /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/libcuda/cuobjdump_lexer.o /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/libcuda/cuobjdump_parser.o
+make[2]: Leaving directory '/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/libcuda'
+ar rcs  /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/gpgpu-sim/libgpu_uarch_sim.a /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/gpgpu-sim/addrdec.o /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/gpgpu-sim/dram.o /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/gpgpu-sim/dram_sched.o /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/gpgpu-sim/gpu-cache.o /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/gpgpu-sim/gpu-misc.o /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/gpgpu-sim/gpu-sim.o /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/gpgpu-sim/hashing.o /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/gpgpu-sim/histogram.o /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/gpgpu-sim/icnt_wrapper.o /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/gpgpu-sim/l1_tlb.o /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/gpgpu-sim/l2cache.o /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/gpgpu-sim/l2_tlb.o /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/gpgpu-sim/local_interconnect.o /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/gpgpu-sim/mem_fetch.o /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/gpgpu-sim/mem_latency_stat.o /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/gpgpu-sim/pagewalkcache.o /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/gpgpu-sim/power_interface.o /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/gpgpu-sim/power_stat.o /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/gpgpu-sim/ptw.o /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/gpgpu-sim/scoreboard.o /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/gpgpu-sim/shader.o /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/gpgpu-sim/stack.o /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/gpgpu-sim/stat-tool.o /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/gpgpu-sim/traffic_breakdown.o /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/gpgpu-sim/visualizer.o
+make[2]: Leaving directory '/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src/gpgpu-sim'
+make "CREATE_LIBRARY=1" "DEBUG=0" -C ./src/intersim2
+make[2]: Entering directory '/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src/intersim2'
+touch /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/intersim2/Makefile.makedepend
+makedepend -f/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/intersim2/Makefile.makedepend -I-I. -Iarbiters -Iallocators -Irouters -Inetworks -Ipower -I/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src -I/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src/gpgpu-sim/ -p/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/intersim2/ config_utils.cpp booksim_config.cpp module.cpp buffer.cpp vc.cpp routefunc.cpp traffic.cpp flitchannel.cpp trafficmanager.cpp batchtrafficmanager.cpp packet_reply_info.cpp buffer_state.cpp stats.cpp credit.cpp outputset.cpp flit.cpp injection.cpp misc_utils.cpp rng_wrapper.cpp rng_double_wrapper.cpp power_module.cpp switch_monitor.cpp buffer_monitor.cpp main.cpp gputrafficmanager.cpp intersim_config.cpp interconnect_interface.cpp allocators/allocator.cpp allocators/islip.cpp allocators/loa.cpp allocators/maxsize.cpp allocators/pim.cpp allocators/selalloc.cpp allocators/separable.cpp allocators/separable_input_first.cpp allocators/separable_output_first.cpp allocators/wavefront.cpp arbiters/arbiter.cpp arbiters/matrix_arb.cpp arbiters/prio_arb.cpp arbiters/roundrobin_arb.cpp arbiters/tree_arb.cpp networks/anynet.cpp networks/cmesh.cpp networks/dragonfly.cpp networks/fattree.cpp networks/flatfly_onchip.cpp networks/fly.cpp networks/kncube.cpp networks/network.cpp networks/qtree.cpp networks/tree4.cpp power/buffer_monitor.cpp power/power_module.cpp power/switch_monitor.cpp routers/chaos_router.cpp routers/event_router.cpp routers/iq_router.cpp routers/router.cpp 2> /dev/null
+flex -o/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/intersim2/lex.yy.c config.l
+bison -y -d config.y --file-prefix=/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/intersim2/y
+bison -y -d config.y --file-prefix=/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/intersim2/y
+g++ -Wall -I. -Iarbiters -Iallocators -Irouters -Inetworks -Ipower -I/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src -I/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src/gpgpu-sim/ -DCREATE_LIBRARY -O3 -g -fPIC -I/usr/local/cuda-12.2//include -c config_utils.cpp -o /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/intersim2/config_utils.o
+g++ -Wall -I. -Iarbiters -Iallocators -Irouters -Inetworks -Ipower -I/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src -I/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src/gpgpu-sim/ -DCREATE_LIBRARY -O3 -g -fPIC -I/usr/local/cuda-12.2//include -c booksim_config.cpp -o /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/intersim2/booksim_config.o
+g++ -Wall -I. -Iarbiters -Iallocators -Irouters -Inetworks -Ipower -I/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src -I/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src/gpgpu-sim/ -DCREATE_LIBRARY -O3 -g -fPIC -I/usr/local/cuda-12.2//include -c module.cpp -o /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/intersim2/module.o
+g++ -Wall -I. -Iarbiters -Iallocators -Irouters -Inetworks -Ipower -I/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src -I/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src/gpgpu-sim/ -DCREATE_LIBRARY -O3 -g -fPIC -I/usr/local/cuda-12.2//include -c buffer.cpp -o /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/intersim2/buffer.o
+g++ -Wall -I. -Iarbiters -Iallocators -Irouters -Inetworks -Ipower -I/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src -I/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src/gpgpu-sim/ -DCREATE_LIBRARY -O3 -g -fPIC -I/usr/local/cuda-12.2//include -c vc.cpp -o /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/intersim2/vc.o
+g++ -Wall -I. -Iarbiters -Iallocators -Irouters -Inetworks -Ipower -I/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src -I/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src/gpgpu-sim/ -DCREATE_LIBRARY -O3 -g -fPIC -I/usr/local/cuda-12.2//include -c routefunc.cpp -o /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/intersim2/routefunc.o
+g++ -Wall -I. -Iarbiters -Iallocators -Irouters -Inetworks -Ipower -I/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src -I/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src/gpgpu-sim/ -DCREATE_LIBRARY -O3 -g -fPIC -I/usr/local/cuda-12.2//include -c traffic.cpp -o /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/intersim2/traffic.o
+g++ -Wall -I. -Iarbiters -Iallocators -Irouters -Inetworks -Ipower -I/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src -I/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src/gpgpu-sim/ -DCREATE_LIBRARY -O3 -g -fPIC -I/usr/local/cuda-12.2//include -c flitchannel.cpp -o /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/intersim2/flitchannel.o
+g++ -Wall -I. -Iarbiters -Iallocators -Irouters -Inetworks -Ipower -I/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src -I/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src/gpgpu-sim/ -DCREATE_LIBRARY -O3 -g -fPIC -I/usr/local/cuda-12.2//include -c trafficmanager.cpp -o /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/intersim2/trafficmanager.o
+g++ -Wall -I. -Iarbiters -Iallocators -Irouters -Inetworks -Ipower -I/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src -I/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src/gpgpu-sim/ -DCREATE_LIBRARY -O3 -g -fPIC -I/usr/local/cuda-12.2//include -c batchtrafficmanager.cpp -o /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/intersim2/batchtrafficmanager.o
+g++ -Wall -I. -Iarbiters -Iallocators -Irouters -Inetworks -Ipower -I/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src -I/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src/gpgpu-sim/ -DCREATE_LIBRARY -O3 -g -fPIC -I/usr/local/cuda-12.2//include -c packet_reply_info.cpp -o /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/intersim2/packet_reply_info.o
+g++ -Wall -I. -Iarbiters -Iallocators -Irouters -Inetworks -Ipower -I/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src -I/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src/gpgpu-sim/ -DCREATE_LIBRARY -O3 -g -fPIC -I/usr/local/cuda-12.2//include -c buffer_state.cpp -o /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/intersim2/buffer_state.o
+g++ -Wall -I. -Iarbiters -Iallocators -Irouters -Inetworks -Ipower -I/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src -I/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src/gpgpu-sim/ -DCREATE_LIBRARY -O3 -g -fPIC -I/usr/local/cuda-12.2//include -c stats.cpp -o /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/intersim2/stats.o
+g++ -Wall -I. -Iarbiters -Iallocators -Irouters -Inetworks -Ipower -I/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src -I/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src/gpgpu-sim/ -DCREATE_LIBRARY -O3 -g -fPIC -I/usr/local/cuda-12.2//include -c credit.cpp -o /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/intersim2/credit.o
+g++ -Wall -I. -Iarbiters -Iallocators -Irouters -Inetworks -Ipower -I/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src -I/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src/gpgpu-sim/ -DCREATE_LIBRARY -O3 -g -fPIC -I/usr/local/cuda-12.2//include -c outputset.cpp -o /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/intersim2/outputset.o
+g++ -Wall -I. -Iarbiters -Iallocators -Irouters -Inetworks -Ipower -I/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src -I/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src/gpgpu-sim/ -DCREATE_LIBRARY -O3 -g -fPIC -I/usr/local/cuda-12.2//include -c flit.cpp -o /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/intersim2/flit.o
+g++ -Wall -I. -Iarbiters -Iallocators -Irouters -Inetworks -Ipower -I/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src -I/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src/gpgpu-sim/ -DCREATE_LIBRARY -O3 -g -fPIC -I/usr/local/cuda-12.2//include -c injection.cpp -o /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/intersim2/injection.o
+g++ -Wall -I. -Iarbiters -Iallocators -Irouters -Inetworks -Ipower -I/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src -I/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src/gpgpu-sim/ -DCREATE_LIBRARY -O3 -g -fPIC -I/usr/local/cuda-12.2//include -c misc_utils.cpp -o /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/intersim2/misc_utils.o
+g++ -Wall -I. -Iarbiters -Iallocators -Irouters -Inetworks -Ipower -I/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src -I/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src/gpgpu-sim/ -DCREATE_LIBRARY -O3 -g -fPIC -I/usr/local/cuda-12.2//include -c rng_wrapper.cpp -o /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/intersim2/rng_wrapper.o
+g++ -Wall -I. -Iarbiters -Iallocators -Irouters -Inetworks -Ipower -I/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src -I/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src/gpgpu-sim/ -DCREATE_LIBRARY -O3 -g -fPIC -I/usr/local/cuda-12.2//include -c rng_double_wrapper.cpp -o /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/intersim2/rng_double_wrapper.o
+g++ -Wall -I. -Iarbiters -Iallocators -Irouters -Inetworks -Ipower -I/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src -I/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src/gpgpu-sim/ -DCREATE_LIBRARY -O3 -g -fPIC -I/usr/local/cuda-12.2//include -c power/power_module.cpp -o /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/intersim2/power_module.o
+g++ -Wall -I. -Iarbiters -Iallocators -Irouters -Inetworks -Ipower -I/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src -I/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src/gpgpu-sim/ -DCREATE_LIBRARY -O3 -g -fPIC -I/usr/local/cuda-12.2//include -c power/switch_monitor.cpp -o /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/intersim2/switch_monitor.o
+g++ -Wall -I. -Iarbiters -Iallocators -Irouters -Inetworks -Ipower -I/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src -I/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src/gpgpu-sim/ -DCREATE_LIBRARY -O3 -g -fPIC -I/usr/local/cuda-12.2//include -c power/buffer_monitor.cpp -o /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/intersim2/buffer_monitor.o
+g++ -Wall -I. -Iarbiters -Iallocators -Irouters -Inetworks -Ipower -I/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src -I/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src/gpgpu-sim/ -DCREATE_LIBRARY -O3 -g -fPIC -I/usr/local/cuda-12.2//include -c main.cpp -o /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/intersim2/main.o
+g++ -Wall -I. -Iarbiters -Iallocators -Irouters -Inetworks -Ipower -I/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src -I/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src/gpgpu-sim/ -DCREATE_LIBRARY -O3 -g -fPIC -I/usr/local/cuda-12.2//include -c gputrafficmanager.cpp -o /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/intersim2/gputrafficmanager.o
+g++ -Wall -I. -Iarbiters -Iallocators -Irouters -Inetworks -Ipower -I/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src -I/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src/gpgpu-sim/ -DCREATE_LIBRARY -O3 -g -fPIC -I/usr/local/cuda-12.2//include -c intersim_config.cpp -o /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/intersim2/intersim_config.o
+g++ -Wall -I. -Iarbiters -Iallocators -Irouters -Inetworks -Ipower -I/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src -I/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src/gpgpu-sim/ -DCREATE_LIBRARY -O3 -g -fPIC -I/usr/local/cuda-12.2//include -c interconnect_interface.cpp -o /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/intersim2/interconnect_interface.o
+g++ -Wall -I. -Iarbiters -Iallocators -Irouters -Inetworks -Ipower -I/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src -I/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src/gpgpu-sim/ -DCREATE_LIBRARY -O3 -g -fPIC -I/usr/local/cuda-12.2//include -c networks/anynet.cpp -o /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/intersim2/anynet.o
+g++ -Wall -I. -Iarbiters -Iallocators -Irouters -Inetworks -Ipower -I/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src -I/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src/gpgpu-sim/ -DCREATE_LIBRARY -O3 -g -fPIC -I/usr/local/cuda-12.2//include -c networks/cmesh.cpp -o /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/intersim2/cmesh.o
+g++ -Wall -I. -Iarbiters -Iallocators -Irouters -Inetworks -Ipower -I/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src -I/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src/gpgpu-sim/ -DCREATE_LIBRARY -O3 -g -fPIC -I/usr/local/cuda-12.2//include -c networks/dragonfly.cpp -o /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/intersim2/dragonfly.o
+g++ -Wall -I. -Iarbiters -Iallocators -Irouters -Inetworks -Ipower -I/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src -I/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src/gpgpu-sim/ -DCREATE_LIBRARY -O3 -g -fPIC -I/usr/local/cuda-12.2//include -c networks/fattree.cpp -o /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/intersim2/fattree.o
+g++ -Wall -I. -Iarbiters -Iallocators -Irouters -Inetworks -Ipower -I/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src -I/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src/gpgpu-sim/ -DCREATE_LIBRARY -O3 -g -fPIC -I/usr/local/cuda-12.2//include -c networks/flatfly_onchip.cpp -o /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/intersim2/flatfly_onchip.o
+g++ -Wall -I. -Iarbiters -Iallocators -Irouters -Inetworks -Ipower -I/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src -I/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src/gpgpu-sim/ -DCREATE_LIBRARY -O3 -g -fPIC -I/usr/local/cuda-12.2//include -c networks/fly.cpp -o /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/intersim2/fly.o
+g++ -Wall -I. -Iarbiters -Iallocators -Irouters -Inetworks -Ipower -I/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src -I/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src/gpgpu-sim/ -DCREATE_LIBRARY -O3 -g -fPIC -I/usr/local/cuda-12.2//include -c networks/kncube.cpp -o /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/intersim2/kncube.o
+g++ -Wall -I. -Iarbiters -Iallocators -Irouters -Inetworks -Ipower -I/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src -I/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src/gpgpu-sim/ -DCREATE_LIBRARY -O3 -g -fPIC -I/usr/local/cuda-12.2//include -c networks/network.cpp -o /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/intersim2/network.o
+g++ -Wall -I. -Iarbiters -Iallocators -Irouters -Inetworks -Ipower -I/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src -I/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src/gpgpu-sim/ -DCREATE_LIBRARY -O3 -g -fPIC -I/usr/local/cuda-12.2//include -c networks/qtree.cpp -o /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/intersim2/qtree.o
+g++ -Wall -I. -Iarbiters -Iallocators -Irouters -Inetworks -Ipower -I/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src -I/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src/gpgpu-sim/ -DCREATE_LIBRARY -O3 -g -fPIC -I/usr/local/cuda-12.2//include -c networks/tree4.cpp -o /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/intersim2/tree4.o
+g++ -Wall -I. -Iarbiters -Iallocators -Irouters -Inetworks -Ipower -I/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src -I/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src/gpgpu-sim/ -DCREATE_LIBRARY -O3 -g -fPIC -I/usr/local/cuda-12.2//include -c allocators/allocator.cpp -o /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/intersim2/allocator.o
+g++ -Wall -I. -Iarbiters -Iallocators -Irouters -Inetworks -Ipower -I/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src -I/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src/gpgpu-sim/ -DCREATE_LIBRARY -O3 -g -fPIC -I/usr/local/cuda-12.2//include -c allocators/islip.cpp -o /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/intersim2/islip.o
+g++ -Wall -I. -Iarbiters -Iallocators -Irouters -Inetworks -Ipower -I/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src -I/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src/gpgpu-sim/ -DCREATE_LIBRARY -O3 -g -fPIC -I/usr/local/cuda-12.2//include -c allocators/loa.cpp -o /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/intersim2/loa.o
+g++ -Wall -I. -Iarbiters -Iallocators -Irouters -Inetworks -Ipower -I/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src -I/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src/gpgpu-sim/ -DCREATE_LIBRARY -O3 -g -fPIC -I/usr/local/cuda-12.2//include -c allocators/maxsize.cpp -o /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/intersim2/maxsize.o
+g++ -Wall -I. -Iarbiters -Iallocators -Irouters -Inetworks -Ipower -I/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src -I/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src/gpgpu-sim/ -DCREATE_LIBRARY -O3 -g -fPIC -I/usr/local/cuda-12.2//include -c allocators/pim.cpp -o /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/intersim2/pim.o
+g++ -Wall -I. -Iarbiters -Iallocators -Irouters -Inetworks -Ipower -I/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src -I/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src/gpgpu-sim/ -DCREATE_LIBRARY -O3 -g -fPIC -I/usr/local/cuda-12.2//include -c allocators/selalloc.cpp -o /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/intersim2/selalloc.o
+g++ -Wall -I. -Iarbiters -Iallocators -Irouters -Inetworks -Ipower -I/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src -I/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src/gpgpu-sim/ -DCREATE_LIBRARY -O3 -g -fPIC -I/usr/local/cuda-12.2//include -c allocators/separable.cpp -o /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/intersim2/separable.o
+g++ -Wall -I. -Iarbiters -Iallocators -Irouters -Inetworks -Ipower -I/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src -I/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src/gpgpu-sim/ -DCREATE_LIBRARY -O3 -g -fPIC -I/usr/local/cuda-12.2//include -c allocators/separable_input_first.cpp -o /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/intersim2/separable_input_first.o
+g++ -Wall -I. -Iarbiters -Iallocators -Irouters -Inetworks -Ipower -I/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src -I/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src/gpgpu-sim/ -DCREATE_LIBRARY -O3 -g -fPIC -I/usr/local/cuda-12.2//include -c allocators/separable_output_first.cpp -o /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/intersim2/separable_output_first.o
+g++ -Wall -I. -Iarbiters -Iallocators -Irouters -Inetworks -Ipower -I/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src -I/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src/gpgpu-sim/ -DCREATE_LIBRARY -O3 -g -fPIC -I/usr/local/cuda-12.2//include -c allocators/wavefront.cpp -o /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/intersim2/wavefront.o
+g++ -Wall -I. -Iarbiters -Iallocators -Irouters -Inetworks -Ipower -I/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src -I/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src/gpgpu-sim/ -DCREATE_LIBRARY -O3 -g -fPIC -I/usr/local/cuda-12.2//include -c arbiters/arbiter.cpp -o /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/intersim2/arbiter.o
+g++ -Wall -I. -Iarbiters -Iallocators -Irouters -Inetworks -Ipower -I/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src -I/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src/gpgpu-sim/ -DCREATE_LIBRARY -O3 -g -fPIC -I/usr/local/cuda-12.2//include -c arbiters/matrix_arb.cpp -o /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/intersim2/matrix_arb.o
+g++ -Wall -I. -Iarbiters -Iallocators -Irouters -Inetworks -Ipower -I/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src -I/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src/gpgpu-sim/ -DCREATE_LIBRARY -O3 -g -fPIC -I/usr/local/cuda-12.2//include -c arbiters/prio_arb.cpp -o /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/intersim2/prio_arb.o
+g++ -Wall -I. -Iarbiters -Iallocators -Irouters -Inetworks -Ipower -I/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src -I/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src/gpgpu-sim/ -DCREATE_LIBRARY -O3 -g -fPIC -I/usr/local/cuda-12.2//include -c arbiters/roundrobin_arb.cpp -o /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/intersim2/roundrobin_arb.o
+g++ -Wall -I. -Iarbiters -Iallocators -Irouters -Inetworks -Ipower -I/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src -I/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src/gpgpu-sim/ -DCREATE_LIBRARY -O3 -g -fPIC -I/usr/local/cuda-12.2//include -c arbiters/tree_arb.cpp -o /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/intersim2/tree_arb.o
+g++ -Wall -I. -Iarbiters -Iallocators -Irouters -Inetworks -Ipower -I/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src -I/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src/gpgpu-sim/ -DCREATE_LIBRARY -O3 -g -fPIC -I/usr/local/cuda-12.2//include -c routers/chaos_router.cpp -o /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/intersim2/chaos_router.o
+g++ -Wall -I. -Iarbiters -Iallocators -Irouters -Inetworks -Ipower -I/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src -I/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src/gpgpu-sim/ -DCREATE_LIBRARY -O3 -g -fPIC -I/usr/local/cuda-12.2//include -c routers/event_router.cpp -o /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/intersim2/event_router.o
+In file included from rng_wrapper.cpp:29:
+rng.c: In function ‘void ran_array(long int*, int)’:
+rng.c:35:16: warning: ISO C++17 does not allow ‘register’ storage class specifier [-Wregister]
+   35 |   register int i,j;
+      |                ^
+rng.c:35:18: warning: ISO C++17 does not allow ‘register’ storage class specifier [-Wregister]
+   35 |   register int i,j;
+      |                  ^
+g++ -Wall -I. -Iarbiters -Iallocators -Irouters -Inetworks -Ipower -I/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src -I/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src/gpgpu-sim/ -DCREATE_LIBRARY -O3 -g -fPIC -I/usr/local/cuda-12.2//include -c routers/iq_router.cpp -o /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/intersim2/iq_router.o
+rng.c: In function ‘void ran_start(long int)’:
+rng.c:60:16: warning: ISO C++17 does not allow ‘register’ storage class specifier [-Wregister]
+   60 |   register int t,j;
+      |                ^
+rng.c:60:18: warning: ISO C++17 does not allow ‘register’ storage class specifier [-Wregister]
+   60 |   register int t,j;
+      |                  ^
+rng.c:62:17: warning: ISO C++17 does not allow ‘register’ storage class specifier [-Wregister]
+   62 |   register long ss=(seed+2)&(MM-2);
+      |                 ^~
+g++ -Wall -I. -Iarbiters -Iallocators -Irouters -Inetworks -Ipower -I/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src -I/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src/gpgpu-sim/ -DCREATE_LIBRARY -O3 -g -fPIC -I/usr/local/cuda-12.2//include -c routers/router.cpp -o /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/intersim2/router.o
+In file included from rng_double_wrapper.cpp:29:
+rng-double.c: In function ‘void ranf_array(double*, int)’:
+rng-double.c:34:16: warning: ISO C++17 does not allow ‘register’ storage class specifier [-Wregister]
+   34 |   register int i,j;
+      |                ^
+rng-double.c:34:18: warning: ISO C++17 does not allow ‘register’ storage class specifier [-Wregister]
+   34 |   register int i,j;
+      |                  ^
+rng-double.c: In function ‘void ranf_start(long int)’:
+rng-double.c:59:16: warning: ISO C++17 does not allow ‘register’ storage class specifier [-Wregister]
+   59 |   register int t,s,j;
+      |                ^
+rng-double.c:59:18: warning: ISO C++17 does not allow ‘register’ storage class specifier [-Wregister]
+   59 |   register int t,s,j;
+      |                  ^
+rng-double.c:59:20: warning: ISO C++17 does not allow ‘register’ storage class specifier [-Wregister]
+   59 |   register int t,s,j;
+      |                    ^
+In file included from rng_wrapper.cpp:29:
+rng.c: In function ‘int rng_main()’:
+rng.c:100:16: warning: ISO C++17 does not allow ‘register’ storage class specifier [-Wregister]
+  100 |   register int m; long a[2009];
+      |                ^
+In file included from rng_double_wrapper.cpp:29:
+rng-double.c: In function ‘int rng_double_main()’:
+rng-double.c:103:16: warning: ISO C++17 does not allow ‘register’ storage class specifier [-Wregister]
+  103 |   register int m; double a[2009]; /* a rudimentary test */
+      |                ^
+g++ -Wno-unused-function -Wall -I. -Iarbiters -Iallocators -Irouters -Inetworks -Ipower -I/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src -I/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src/gpgpu-sim/ -DCREATE_LIBRARY -O3 -g -fPIC -I/usr/local/cuda-12.2//include -c /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/intersim2/lex.yy.c -o /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/intersim2/lex.yy.o
+g++ -Wno-unused-function -Wall -I. -Iarbiters -Iallocators -Irouters -Inetworks -Ipower -I/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src -I/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src/gpgpu-sim/ -DCREATE_LIBRARY -O3 -g -fPIC -I/usr/local/cuda-12.2//include -c /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/intersim2/y.tab.c -o /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/intersim2/y.tab.o
+/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/intersim2/y.tab.c: In function ‘int yyparse()’:
+/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/intersim2/y.tab.c:1137:20: warning: ISO C++ forbids converting a string constant to ‘char*’ [-Wwrite-strings]
+ 1137 |       yyerror (YY_("syntax error"));
+      |                    ^~~~~~~~~~~~~~
+/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/intersim2/y.tab.c:253:22: note: in definition of macro ‘YY_’
+  253 | #  define YY_(Msgid) Msgid
+      |                      ^~~~~
+/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/intersim2/y.tab.c:1248:16: warning: ISO C++ forbids converting a string constant to ‘char*’ [-Wwrite-strings]
+ 1248 |   yyerror (YY_("memory exhausted"));
+      |                ^~~~~~~~~~~~~~~~~~
+/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/intersim2/y.tab.c:253:22: note: in definition of macro ‘YY_’
+  253 | #  define YY_(Msgid) Msgid
+      |                      ^~~~~
+networks/tree4.cpp: In member function ‘int Tree4::_WireLatency(int, int, int, int)’:
+networks/tree4.cpp:288:10: warning: ‘L’ may be used uninitialized in this function [-Wmaybe-uninitialized]
+  288 |   return L;
+      |          ^
+networks/kncube.cpp: In member function ‘virtual void KNCube::InsertRandomFaults(const Configuration&)’:
+networks/kncube.cpp:304:29: warning: ‘node’ may be used uninitialized in this function [-Wmaybe-uninitialized]
+  304 |         fail_nodes[_LeftNode( node, n )]  = true;
+      |                    ~~~~~~~~~^~~~~~~~~~~
+make[2]: Leaving directory '/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src/intersim2'
+make -C ./src/ depend
+make[2]: Entering directory '/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src'
+touch /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/Makefile.makedepend
+makedepend -f/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/Makefile.makedepend -p/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/ abstract_hardware_model.cc debug.cc gpgpusim_entrypoint.cc option_parser.cc statwrapper.cc stream_manager.cc trace.cc 2> /dev/null
+make[2]: 'depend' is up to date.
+make[2]: Leaving directory '/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src'
+make -C ./src/
+make[2]: Entering directory '/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src'
+touch /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/Makefile.makedepend
+makedepend -f/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/Makefile.makedepend -p/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/ abstract_hardware_model.cc debug.cc gpgpusim_entrypoint.cc option_parser.cc statwrapper.cc stream_manager.cc trace.cc 2> /dev/null
+g++  -O3 -g3 -fPIC -Wall -DDEBUG -DCUDART_VERSION=12020 -std=c++0x -DTRACING_ON=1 -I/usr/local/cuda-12.2//include -o /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/abstract_hardware_model.o -c abstract_hardware_model.cc
+g++  -O3 -g3 -fPIC -Wall -DDEBUG -DCUDART_VERSION=12020 -std=c++0x -DTRACING_ON=1 -I/usr/local/cuda-12.2//include -o /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/debug.o -c debug.cc
+g++  -O3 -g3 -fPIC -Wall -DDEBUG -DCUDART_VERSION=12020 -std=c++0x -DTRACING_ON=1 -I/usr/local/cuda-12.2//include -o /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/gpgpusim_entrypoint.o -c gpgpusim_entrypoint.cc
+g++  -O3 -g3 -fPIC -Wall -DDEBUG -DCUDART_VERSION=12020 -std=c++0x -DTRACING_ON=1 -I/usr/local/cuda-12.2//include -o /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/option_parser.o -c option_parser.cc
+g++  -O3 -g3 -fPIC -Wall -DDEBUG -DCUDART_VERSION=12020 -std=c++0x -DTRACING_ON=1 -I/usr/local/cuda-12.2//include -o /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/statwrapper.o -c statwrapper.cc
+g++  -O3 -g3 -fPIC -Wall -DDEBUG -DCUDART_VERSION=12020 -std=c++0x -DTRACING_ON=1 -I/usr/local/cuda-12.2//include -o /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/stream_manager.o -c stream_manager.cc
+g++  -O3 -g3 -fPIC -Wall -DDEBUG -DCUDART_VERSION=12020 -std=c++0x -DTRACING_ON=1 -I/usr/local/cuda-12.2//include -o /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/trace.o -c trace.cc
+make   -C ./gpgpu-sim
+make[3]: Entering directory '/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src/gpgpu-sim'
+touch /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/gpgpu-sim/Makefile.makedepend
+makedepend -f/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/gpgpu-sim/Makefile.makedepend -p/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/gpgpu-sim/ addrdec.cc dram.cc dram_sched.cc gpu-cache.cc gpu-misc.cc gpu-sim.cc hashing.cc histogram.cc icnt_wrapper.cc l1_tlb.cc l2cache.cc l2_tlb.cc local_interconnect.cc mem_fetch.cc mem_latency_stat.cc pagewalkcache.cc power_interface.cc power_stat.cc ptw.cc scoreboard.cc shader.cc stack.cc stat-tool.cc traffic_breakdown.cc visualizer.cc 2> /dev/null
+ar rcs  /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/gpgpu-sim/libgpu_uarch_sim.a /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/gpgpu-sim/addrdec.o /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/gpgpu-sim/dram.o /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/gpgpu-sim/dram_sched.o /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/gpgpu-sim/gpu-cache.o /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/gpgpu-sim/gpu-misc.o /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/gpgpu-sim/gpu-sim.o /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/gpgpu-sim/hashing.o /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/gpgpu-sim/histogram.o /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/gpgpu-sim/icnt_wrapper.o /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/gpgpu-sim/l1_tlb.o /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/gpgpu-sim/l2cache.o /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/gpgpu-sim/l2_tlb.o /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/gpgpu-sim/local_interconnect.o /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/gpgpu-sim/mem_fetch.o /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/gpgpu-sim/mem_latency_stat.o /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/gpgpu-sim/pagewalkcache.o /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/gpgpu-sim/power_interface.o /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/gpgpu-sim/power_stat.o /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/gpgpu-sim/ptw.o /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/gpgpu-sim/scoreboard.o /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/gpgpu-sim/shader.o /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/gpgpu-sim/stack.o /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/gpgpu-sim/stat-tool.o /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/gpgpu-sim/traffic_breakdown.o /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/gpgpu-sim/visualizer.o
+make[3]: Leaving directory '/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src/gpgpu-sim'
+In file included from cuda-sim/../gpgpu-sim/shader.h:54,
+                 from cuda-sim/cuda-sim.h:37,
+                 from debug.cc:30:
+cuda-sim/../gpgpu-sim/gpu-cache.h: In constructor ‘baseline_cache::baseline_cache(const char*, cache_config&, int, int, mem_fetch_interface*, mem_fetch_status, cache_gpu_level, gpgpu_sim*)’:
+cuda-sim/../gpgpu-sim/gpu-cache.h:1479:24: warning: ‘baseline_cache::m_bandwidth_management’ will be initialized after [-Wreorder]
+ 1479 |   bandwidth_management m_bandwidth_management;
+      |                        ^~~~~~~~~~~~~~~~~~~~~~
+cuda-sim/../gpgpu-sim/gpu-cache.h:1399:19: warning:   ‘cache_gpu_level baseline_cache::m_level’ [-Wreorder]
+ 1399 |   cache_gpu_level m_level;
+      |                   ^~~~~~~
+cuda-sim/../gpgpu-sim/gpu-cache.h:1282:3: warning:   when initialized here [-Wreorder]
+ 1282 |   baseline_cache(const char *name, cache_config &config, int core_id,
+      |   ^~~~~~~~~~~~~~
+In file included from ../libcuda/../src/cuda-sim/../gpgpu-sim/shader.h:54,
+                 from ../libcuda/../src/cuda-sim/cuda-sim.h:37,
+                 from ../libcuda/gpgpu_context.h:3,
+                 from gpgpusim_entrypoint.cc:32:
+../libcuda/../src/cuda-sim/../gpgpu-sim/gpu-cache.h: In constructor ‘baseline_cache::baseline_cache(const char*, cache_config&, int, int, mem_fetch_interface*, mem_fetch_status, cache_gpu_level, gpgpu_sim*)’:
+../libcuda/../src/cuda-sim/../gpgpu-sim/gpu-cache.h:1479:24: warning: ‘baseline_cache::m_bandwidth_management’ will be initialized after [-Wreorder]
+ 1479 |   bandwidth_management m_bandwidth_management;
+      |                        ^~~~~~~~~~~~~~~~~~~~~~
+../libcuda/../src/cuda-sim/../gpgpu-sim/gpu-cache.h:1399:19: warning:   ‘cache_gpu_level baseline_cache::m_level’ [-Wreorder]
+ 1399 |   cache_gpu_level m_level;
+      |                   ^~~~~~~
+../libcuda/../src/cuda-sim/../gpgpu-sim/gpu-cache.h:1282:3: warning:   when initialized here [-Wreorder]
+ 1282 |   baseline_cache(const char *name, cache_config &config, int core_id,
+      |   ^~~~~~~~~~~~~~
+In file included from ../libcuda/../src/cuda-sim/../gpgpu-sim/shader.h:54,
+                 from ../libcuda/../src/cuda-sim/cuda-sim.h:37,
+                 from ../libcuda/gpgpu_context.h:3,
+                 from stream_manager.cc:30:
+../libcuda/../src/cuda-sim/../gpgpu-sim/gpu-cache.h: In constructor ‘baseline_cache::baseline_cache(const char*, cache_config&, int, int, mem_fetch_interface*, mem_fetch_status, cache_gpu_level, gpgpu_sim*)’:
+../libcuda/../src/cuda-sim/../gpgpu-sim/gpu-cache.h:1479:24: warning: ‘baseline_cache::m_bandwidth_management’ will be initialized after [-Wreorder]
+ 1479 |   bandwidth_management m_bandwidth_management;
+      |                        ^~~~~~~~~~~~~~~~~~~~~~
+../libcuda/../src/cuda-sim/../gpgpu-sim/gpu-cache.h:1399:19: warning:   ‘cache_gpu_level baseline_cache::m_level’ [-Wreorder]
+ 1399 |   cache_gpu_level m_level;
+      |                   ^~~~~~~
+../libcuda/../src/cuda-sim/../gpgpu-sim/gpu-cache.h:1282:3: warning:   when initialized here [-Wreorder]
+ 1282 |   baseline_cache(const char *name, cache_config &config, int core_id,
+      |   ^~~~~~~~~~~~~~
+In file included from ../libcuda/../src/cuda-sim/../gpgpu-sim/shader.h:54,
+                 from ../libcuda/../src/cuda-sim/cuda-sim.h:37,
+                 from ../libcuda/gpgpu_context.h:3,
+                 from abstract_hardware_model.cc:37:
+../libcuda/../src/cuda-sim/../gpgpu-sim/gpu-cache.h: In constructor ‘baseline_cache::baseline_cache(const char*, cache_config&, int, int, mem_fetch_interface*, mem_fetch_status, cache_gpu_level, gpgpu_sim*)’:
+../libcuda/../src/cuda-sim/../gpgpu-sim/gpu-cache.h:1479:24: warning: ‘baseline_cache::m_bandwidth_management’ will be initialized after [-Wreorder]
+ 1479 |   bandwidth_management m_bandwidth_management;
+      |                        ^~~~~~~~~~~~~~~~~~~~~~
+../libcuda/../src/cuda-sim/../gpgpu-sim/gpu-cache.h:1399:19: warning:   ‘cache_gpu_level baseline_cache::m_level’ [-Wreorder]
+ 1399 |   cache_gpu_level m_level;
+      |                   ^~~~~~~
+../libcuda/../src/cuda-sim/../gpgpu-sim/gpu-cache.h:1282:3: warning:   when initialized here [-Wreorder]
+ 1282 |   baseline_cache(const char *name, cache_config &config, int core_id,
+      |   ^~~~~~~~~~~~~~
+ar rcs  /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/libgpgpusim.a /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/abstract_hardware_model.o /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/debug.o /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/gpgpusim_entrypoint.o /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/option_parser.o /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/statwrapper.o /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/stream_manager.o /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/trace.o /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/gpgpu-sim/*.o
+make[2]: Leaving directory '/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src'
+g++ -shared -Wl,-soname,libcudart.so -Wl,--version-script=linux-so-version.txt\
+		/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/libcuda/*.o \
+		/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/cuda-sim/*.o \
+		/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/cuda-sim/decuda_pred_table/*.o \
+		/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/gpgpu-sim/*.o \
+		/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/intersim2/*.o \
+		/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/*.o -lm -lz -lGL -pthread \
+		/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/build/gcc-12.3.0/cuda-12020/release/accelwattch/*.o \
+		-o lib/gcc-12.3.0/cuda-12020/release/libcudart.so
+if [ ! -f lib/gcc-12.3.0/cuda-12020/release/libcudart.so.2 ]; then ln -s libcudart.so lib/gcc-12.3.0/cuda-12020/release/libcudart.so.2; fi
+if [ ! -f lib/gcc-12.3.0/cuda-12020/release/libcudart.so.3 ]; then ln -s libcudart.so lib/gcc-12.3.0/cuda-12020/release/libcudart.so.3; fi
+if [ ! -f lib/gcc-12.3.0/cuda-12020/release/libcudart.so.4 ]; then ln -s libcudart.so lib/gcc-12.3.0/cuda-12020/release/libcudart.so.4; fi
+if [ ! -f lib/gcc-12.3.0/cuda-12020/release/libcudart.so.5.0 ]; then ln -s libcudart.so lib/gcc-12.3.0/cuda-12020/release/libcudart.so.5.0; fi
+if [ ! -f lib/gcc-12.3.0/cuda-12020/release/libcudart.so.5.5 ]; then ln -s libcudart.so lib/gcc-12.3.0/cuda-12020/release/libcudart.so.5.5; fi
+if [ ! -f lib/gcc-12.3.0/cuda-12020/release/libcudart.so.6.0 ]; then ln -s libcudart.so lib/gcc-12.3.0/cuda-12020/release/libcudart.so.6.0; fi
+if [ ! -f lib/gcc-12.3.0/cuda-12020/release/libcudart.so.6.5 ]; then ln -s libcudart.so lib/gcc-12.3.0/cuda-12020/release/libcudart.so.6.5; fi
+if [ ! -f lib/gcc-12.3.0/cuda-12020/release/libcudart.so.7.0 ]; then ln -s libcudart.so lib/gcc-12.3.0/cuda-12020/release/libcudart.so.7.0; fi
+if [ ! -f lib/gcc-12.3.0/cuda-12020/release/libcudart.so.7.5 ]; then ln -s libcudart.so lib/gcc-12.3.0/cuda-12020/release/libcudart.so.7.5; fi
+if [ ! -f lib/gcc-12.3.0/cuda-12020/release/libcudart.so.8.0 ]; then ln -s libcudart.so lib/gcc-12.3.0/cuda-12020/release/libcudart.so.8.0; fi
+if [ ! -f lib/gcc-12.3.0/cuda-12020/release/libcudart.so.9.0 ]; then ln -s libcudart.so lib/gcc-12.3.0/cuda-12020/release/libcudart.so.9.0; fi
+if [ ! -f lib/gcc-12.3.0/cuda-12020/release/libcudart.so.9.1 ]; then ln -s libcudart.so lib/gcc-12.3.0/cuda-12020/release/libcudart.so.9.1; fi
+if [ ! -f lib/gcc-12.3.0/cuda-12020/release/libcudart.so.9.2 ]; then ln -s libcudart.so lib/gcc-12.3.0/cuda-12020/release/libcudart.so.9.2; fi
+if [ ! -f lib/gcc-12.3.0/cuda-12020/release/libcudart.so.10.0 ]; then ln -s libcudart.so lib/gcc-12.3.0/cuda-12020/release/libcudart.so.10.0; fi
+if [ ! -f lib/gcc-12.3.0/cuda-12020/release/libcudart.so.10.1 ]; then ln -s libcudart.so lib/gcc-12.3.0/cuda-12020/release/libcudart.so.10.1; fi
+if [ ! -f lib/gcc-12.3.0/cuda-12020/release/libcudart.so.11.0 ]; then ln -s libcudart.so lib/gcc-12.3.0/cuda-12020/release/libcudart.so.11.0; fi
+if [ ! -f lib/gcc-12.3.0/cuda-12020/release/libcudart.so.12 ]; then ln -s libcudart.so lib/gcc-12.3.0/cuda-12020/release/libcudart.so.12; fi
+if [ ! -f lib/gcc-12.3.0/cuda-12020/release/libcudart_mod.so ]; then ln -s libcudart.so lib/gcc-12.3.0/cuda-12020/release/libcudart_mod.so; fi
+make[1]: Leaving directory '/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim'
+g++ -Wall -O3 -g3 -fPIC -std=c++17 -I./trace-driven -I./trace-parser -I/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/libcuda -I/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src -I/usr/local/cuda-12.2//include -I./build/release -L/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/lib/gcc-12.3.0/cuda-12020/release/ -lcudart -lm -lz -lGL -pthread ./build/release/*.o  -o ./bin/release/accel-sim.out accel-sim.cc main.cc 
+In file included from /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src/cuda-sim/../gpgpu-sim/shader.h:54,
+                 from /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src/cuda-sim/cuda-sim.h:37,
+                 from accel-sim.h:13,
+                 from accel-sim.cc:1:
+/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src/cuda-sim/../gpgpu-sim/gpu-cache.h: In constructor ‘baseline_cache::baseline_cache(const char*, cache_config&, int, int, mem_fetch_interface*, mem_fetch_status, cache_gpu_level, gpgpu_sim*)’:
+/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src/cuda-sim/../gpgpu-sim/gpu-cache.h:1479:24: warning: ‘baseline_cache::m_bandwidth_management’ will be initialized after [-Wreorder]
+ 1479 |   bandwidth_management m_bandwidth_management;
+      |                        ^~~~~~~~~~~~~~~~~~~~~~
+/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src/cuda-sim/../gpgpu-sim/gpu-cache.h:1399:19: warning:   ‘cache_gpu_level baseline_cache::m_level’ [-Wreorder]
+ 1399 |   cache_gpu_level m_level;
+      |                   ^~~~~~~
+/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src/cuda-sim/../gpgpu-sim/gpu-cache.h:1282:3: warning:   when initialized here [-Wreorder]
+ 1282 |   baseline_cache(const char *name, cache_config &config, int core_id,
+      |   ^~~~~~~~~~~~~~
+In file included from /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src/cuda-sim/../gpgpu-sim/shader.h:54,
+                 from /home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src/cuda-sim/cuda-sim.h:37,
+                 from accel-sim.h:13,
+                 from main.cc:4:
+/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src/cuda-sim/../gpgpu-sim/gpu-cache.h: In constructor ‘baseline_cache::baseline_cache(const char*, cache_config&, int, int, mem_fetch_interface*, mem_fetch_status, cache_gpu_level, gpgpu_sim*)’:
+/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src/cuda-sim/../gpgpu-sim/gpu-cache.h:1479:24: warning: ‘baseline_cache::m_bandwidth_management’ will be initialized after [-Wreorder]
+ 1479 |   bandwidth_management m_bandwidth_management;
+      |                        ^~~~~~~~~~~~~~~~~~~~~~
+/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src/cuda-sim/../gpgpu-sim/gpu-cache.h:1399:19: warning:   ‘cache_gpu_level baseline_cache::m_level’ [-Wreorder]
+ 1399 |   cache_gpu_level m_level;
+      |                   ^~~~~~~
+/home/jeong/accel-sim-framework/gpu-simulator/gpgpu-sim/src/cuda-sim/../gpgpu-sim/gpu-cache.h:1282:3: warning:   when initialized here [-Wreorder]
+ 1282 |   baseline_cache(const char *name, cache_config &config, int core_id,
+      |   ^~~~~~~~~~~~~~
+make: Leaving directory '/home/jeong/accel-sim-framework/gpu-simulator'
