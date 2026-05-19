@@ -53,12 +53,31 @@ enum mf_type {
 class memory_config;
 class mem_fetch {
  public:
+  // SHJ: PTW-specific constructor
+  mem_fetch(const mem_access_t &access, unsigned ctrl_size, 
+            const memory_config *config, unsigned long long cycle);
+  //////////////////////////////////////////////////////////////////////////////////////
+
   mem_fetch(const mem_access_t &access, const warp_inst_t *inst,
             unsigned long long streamID, unsigned ctrl_size, unsigned wid,
             unsigned sid, unsigned tpc, const memory_config *config,
             unsigned long long cycle, mem_fetch *original_mf = NULL,
             mem_fetch *original_wr_mf = NULL);
   ~mem_fetch();
+
+  // SHJ: PTW helper
+  bool is_ptw() const { return m_is_ptw; }
+  new_addr_type get_ptw_vpn() const { return m_ptw_vpn; }
+  void set_ptw_info(new_addr_type vpn, unsigned level = 0,
+                    unsigned long long req_uid = 0) {
+    m_is_ptw = true;
+    m_ptw_vpn = vpn;
+    m_ptw_level = level;
+    m_ptw_req_uid = req_uid;
+  }
+  unsigned get_ptw_level() const { return m_ptw_level; }
+  unsigned long long get_ptw_req_uid() const { return m_ptw_req_uid; }
+  /////////////////////////////////////////////////////////////////////////////////
 
   void set_status(enum mem_fetch_status status, unsigned long long cycle);
   void set_reply() {
@@ -131,6 +150,13 @@ class mem_fetch {
   mem_fetch *get_original_wr_mf() { return original_wr_mf; }
 
  private:
+  // SHJ: info
+  bool m_is_ptw;
+  new_addr_type m_ptw_vpn;
+  unsigned m_ptw_level;
+  unsigned long long m_ptw_req_uid;
+  ///////////////////////////////////////////////////////
+  
   // request source information
   unsigned m_request_uid;
   unsigned m_sid;

@@ -58,6 +58,10 @@
 #include "stats.h"
 #include "traffic_breakdown.h"
 
+// SHJ: include tlb structure
+#include "l1_tlb.h"
+#include "tlb_mshr.h"
+
 #define NO_OP_FLAG 0xFF
 
 /* READ_PACKET_SIZE:
@@ -1440,6 +1444,7 @@ class ldst_unit : public pipelined_simd_unit {
                                                    warp_inst_t &inst);
   mem_stage_stall_type process_memory_access_queue_l1cache(l1_cache *cache,
                                                            warp_inst_t &inst);
+  void log_coalesced_mem_access(const char *stage, mem_fetch *mf) const;
   gpgpu_sim *m_gpu;
 
   const memory_config *m_memory_config;
@@ -1475,6 +1480,13 @@ class ldst_unit : public pipelined_simd_unit {
 
   std::vector<std::deque<mem_fetch *>> l1_latency_queue;
   void L1_latency_queue_cycle();
+
+  // SHJ: add L1 TLB
+  l1_tlb *m_l1_tlb;
+  tlb_mshr *m_l1_tlb_mshr;
+
+  // 0329: issue translated mem_fetches (from L1 TLB replay queue) to cache/ICNT
+  void process_tlb_replay();
 };
 
 enum pipeline_stage_name_t {
@@ -1758,8 +1770,10 @@ struct shader_core_stats_pod {
   double *m_num_exp_acesses;
   double *m_num_mem_acesses;
   unsigned *m_num_sp_committed;
+  // SHJ: add TLB stats
   unsigned *m_num_tlb_hits;
   unsigned *m_num_tlb_accesses;
+  ///////////////////////////////////////////////
   unsigned *m_num_sfu_committed;
   unsigned *m_num_tensor_core_committed;
   unsigned *m_num_mem_committed;

@@ -473,7 +473,13 @@ void memory_sub_partition::cache_cycle(unsigned cycle) {
         mf->set_reply();
         mf->set_status(IN_PARTITION_L2_TO_ICNT_QUEUE,
                        m_gpu->gpu_sim_cycle + m_gpu->gpu_tot_sim_cycle);
-        m_L2_icnt_queue->push(mf);
+        // SHJ: PTW responses go to PTW instead of icnt
+        if (mf->is_ptw()) {
+          m_gpu->get_ptw()->receive_response(mf);
+          m_request_tracker.erase(mf);
+        } else {
+          m_L2_icnt_queue->push(mf);
+        }
       } else {
         if (m_config->m_L2_config.m_write_alloc_policy == FETCH_ON_WRITE) {
           mem_fetch *original_wr_mf = mf->get_original_wr_mf();
@@ -493,6 +499,10 @@ void memory_sub_partition::cache_cycle(unsigned cycle) {
   // DRAM to L2 (texture) and icnt (not texture)
   if (!m_dram_L2_queue->empty()) {
     mem_fetch *mf = m_dram_L2_queue->top();
+
+    // SHJ: PTW responses now go through normal L2 fill path
+    // (Removed PTW bypass — PTW requests are treated like normal reads)
+
     if (!m_config->m_L2_config.disabled() && m_L2cache->waiting_for_fill(mf)) {
       if (m_L2cache->fill_port_free()) {
         mf->set_status(IN_PARTITION_L2_FILL_QUEUE,
@@ -501,6 +511,14 @@ void memory_sub_partition::cache_cycle(unsigned cycle) {
                                 m_memcpy_cycle_offset);
         m_dram_L2_queue->pop();
       }
+    } else if (mf->is_ptw()) {
+      // SHJ: PTW DRAM response when L2 is disabled (bypassed L2 entirely).
+      // Normal PTW DRAM responses are handled via m_L2cache->next_access()
+      // after fill; this only triggers when L2 is disabled.
+      m_gpu->get_ptw()->record_l2_result(false);
+      mf->set_reply();
+      m_gpu->get_ptw()->receive_response(mf);
+      m_dram_L2_queue->pop();
     } else if (!m_L2_icnt_queue->full()) {
       if (mf->is_write() && mf->get_type() == WRITE_ACK)
         mf->set_status(IN_PARTITION_L2_TO_ICNT_QUEUE,
@@ -516,6 +534,8 @@ void memory_sub_partition::cache_cycle(unsigned cycle) {
   // new L2 texture accesses and/or non-texture accesses
   if (!m_L2_dram_queue->full() && !m_icnt_L2_queue->empty()) {
     mem_fetch *mf = m_icnt_L2_queue->top();
+
+    // SHJ: PTW now goes through L2 cache normally
     if (!m_config->m_L2_config.disabled() &&
         ((m_config->m_L2_texure_only && mf->istexture()) ||
          (!m_config->m_L2_texure_only))) {
@@ -541,6 +561,14 @@ void memory_sub_partition::cache_cycle(unsigned cycle) {
             if (mf->get_access_type() == L1_WRBK_ACC) {
               m_request_tracker.erase(mf);
               delete mf;
+            } else if (mf->is_ptw()) {
+              // SHJ: PTW L2 HIT — redirect to PTW for page fault handling
+              m_gpu->get_ptw()->record_l2_result(true);
+              mf->set_reply();
+              mf->set_status(IN_PARTITION_L2_TO_ICNT_QUEUE,
+                             m_gpu->gpu_sim_cycle + m_gpu->gpu_tot_sim_cycle);
+              m_gpu->get_ptw()->receive_response(mf);
+              m_request_tracker.erase(mf);
             } else {
               mf->set_reply();
               mf->set_status(IN_PARTITION_L2_TO_ICNT_QUEUE,
@@ -568,7 +596,8 @@ void memory_sub_partition::cache_cycle(unsigned cycle) {
               m_L2_icnt_queue->push(mf);
             }
           }
-          // L2 cache accepted request
+          // L2 cache accepted request (miss → goes to DRAM)
+          if (mf->is_ptw()) m_gpu->get_ptw()->record_l2_result(false);
           m_icnt_L2_queue->pop();
         } else {
           assert(!write_sent);

@@ -665,6 +665,7 @@ void shader_core_config::reg_options(class OptionParser *opp) {
                            "OC_SPEC>:<OC_EX_SPEC>,<NAME>}",
                            "0,4,4,4,4,BRA");
   }
+
 }
 
 void gpgpu_sim_config::reg_options(option_parser_t opp) {
@@ -672,6 +673,66 @@ void gpgpu_sim_config::reg_options(option_parser_t opp) {
   m_shader_config.reg_options(opp);
   m_memory_config.reg_options(opp);
   power_config::reg_options(opp);
+
+  // SHJ: Add Address Translation Configures
+  option_parser_register(opp, "-sh_address_translation_mode", OPT_INT32, &sh_address_translation_mode,
+                        "Check address translation mode, defualt = baseline", "1");
+  option_parser_register(opp, "-sh_tlb_mode", OPT_INT32, &sh_tlb_mode,
+                        "TLB mode, default = ideal TLB hierarchy", "1");
+  option_parser_register(opp, "-sh_ptw_mode", OPT_INT32, &sh_ptw_mode,
+                        "page table walker mode, default = 1 (ideal)", "1");
+  option_parser_register(opp, "-sh_ptb_mode", OPT_INT32, &sh_ptb_mode,
+                        "page walk buffer mode, default = 1 (ideal)", "1");
+  option_parser_register(opp, "-sh_pwc_mode", OPT_INT32, &sh_pwc_mode,
+                        "page walk cache mode, default = 1 (ideal)", "1");
+
+  option_parser_register(opp, "-sh_l1_tlb_sets", OPT_INT32, &sh_l1_tlb_sets,
+                        "L1 TLB set, default = 16", "16");
+  option_parser_register(opp, "-sh_l1_tlb_assoc", OPT_INT32, &sh_l1_tlb_assoc,
+                        "L1 TLB associativity, default = 4", "4");
+  option_parser_register(opp, "-sh_l1_tlb_access_latency", OPT_INT32, &sh_l1_tlb_access_latency,
+                        "L1 TLB access latency, default = 20", "20");
+  option_parser_register(opp, "-sh_l1_tlb_banks", OPT_INT32, &sh_l1_tlb_banks,
+                        "L1 TLB banks, default = 4", "4");
+
+  option_parser_register(opp, "-sh_page_size_mode", OPT_INT32, &sh_page_size_mode,
+                         "page size mode, default = 0 (4KB)", "0");
+
+  option_parser_register(opp, "-sh_l2_tlb_sets", OPT_INT32, &sh_l2_tlb_sets,
+                        "L2 TLB sets, default = 512", "512");
+  option_parser_register(opp, "-sh_l2_tlb_assoc", OPT_INT32, &sh_l2_tlb_assoc,
+                        "L2 TLB associativity, default = 16", "16");
+  option_parser_register(opp, "-sh_l2_tlb_access_latency", OPT_INT32, &sh_l2_tlb_access_latency,
+                        "L2 TLB access latency, default = 20", "20");
+  option_parser_register(opp, "-sh_l1_tlb_mshr_entries", OPT_INT32, &sh_l1_tlb_mshr_entries,
+                        "L1 TLB MSHR entry, default = 8", "8");
+  option_parser_register(opp, "-sh_l2_tlb_mshr_entries", OPT_INT32, &sh_l2_tlb_mshr_entries,
+                        "L2 TLB MSHR entry, default = 1024", "1024");
+  option_parser_register(opp, "-sh_l2_tlb_banks", OPT_INT32, &sh_l2_tlb_banks,
+                        "L2 TLB banks, default = 16", "16");
+
+  option_parser_register(opp, "-sh_ptw_entries", OPT_INT32, &sh_ptw_entries,
+                        "# of page table walker entry, default = 32", "32");
+  option_parser_register(opp, "-sh_ptw_pt_levels", OPT_INT32, &sh_ptw_pt_levels,
+                        "page table level, default = 4", "4");
+  option_parser_register(opp, "-sh_ptw_vpn_bits", OPT_INT32, &sh_ptw_vpn_bits,
+                        "# of bits for index, default = 9", "9");
+  option_parser_register(opp, "-sh_ptw_buffer_entries", OPT_INT32, &sh_ptw_buffer_entries,
+                        "page walk buffer entries, default = 64", "64");
+
+  option_parser_register(opp, "-sh_pwc_entries", OPT_CSTR, &sh_pwc_entries,
+                        "PWC entries per level L4:L3:L2", "4:8:32");
+  option_parser_register(opp, "-sh_page_fault_latency", OPT_INT32, &sh_page_fault_latency,
+                        "extra latency cycles for page fault (first VPN access), default = 0 (disabled)", "0");
+  ///////////////////////////////////////////////////////////////////////////////
+  // SHJ: MPW
+  option_parser_register(opp, "-sh_ptw_pw_queue_size", OPT_INT32, &sh_ptw_pw_queue_size,
+                        "page walk queue size for page walker, default = 256 = 32 * 8", "256");
+  option_parser_register(opp, "-sh_ptw_bloom_filter_entries", OPT_INT32, &sh_ptw_bloom_filter_entries,
+                        "bloom filter entries per walker, default = 128", "128");
+  option_parser_register(opp, "-sh_ptw_max_batch_size", OPT_INT32, &sh_ptw_max_batch_size,
+                        "max batch size per walker, default = 8", "8");
+
   option_parser_register(opp, "-gpgpu_max_cycle", OPT_INT64, &gpu_max_cycle_opt,
                          "terminates gpu simulation early (0 = no limit)", "0");
   option_parser_register(opp, "-gpgpu_max_insn", OPT_INT64, &gpu_max_insn_opt,
@@ -1012,6 +1073,22 @@ gpgpu_sim::gpgpu_sim(const gpgpu_sim_config &config, gpgpu_context *ctx)
   partiton_replys_in_parallel = 0;
   partiton_replys_in_parallel_total = 0;
   last_streamID = -1;
+
+  // SHJ create tlb, ptw
+  m_l2_tlb = new l2_tlb();
+  m_ptw = new ptw();
+
+  // SHJ init + cross-porinter
+  m_l2_tlb->init(this, 
+                get_config().sh_l2_tlb_sets, 
+                get_config().sh_l2_tlb_assoc, 
+                get_config().sh_l2_tlb_access_latency,
+                get_config().sh_l2_tlb_mshr_entries,
+                get_config().sh_l2_tlb_banks,
+                get_config().sh_page_fault_latency);
+  m_ptw->init(this);
+  m_l2_tlb->set_ptw(m_ptw);
+  m_ptw->set_l2_tlb(m_l2_tlb);
 
   gpu_kernel_time.clear();
 
@@ -1386,6 +1463,9 @@ void gpgpu_sim::set_cache_config(std::string kernel_name) {
   } else {
     change_cache_config(FuncCachePreferNone);
   }
+  // SHJ: 0407 Invalidate PWC at every kernel boundary to prevent stale entries
+  // from inflating hit rates across kernels.
+  // if (m_ptw) m_ptw->invalidate_pwc();
 }
 
 void gpgpu_sim::change_cache_config(FuncCache cache_config) {
@@ -1473,6 +1553,9 @@ void gpgpu_sim::gpu_print_stat(unsigned long long streamID) {
   // performance counter for stalls due to congestion.
   printf("gpu_stall_dramfull = %d\n", gpu_stall_dramfull);
   printf("gpu_stall_icnt2sh    = %d\n", gpu_stall_icnt2sh);
+
+  // SHJ: Address Translation stats
+  if (m_l2_tlb) m_l2_tlb->print_at_stats();
 
   // printf("partiton_reqs_in_parallel = %lld\n", partiton_reqs_in_parallel);
   // printf("partiton_reqs_in_parallel_total    = %lld\n",
@@ -2049,6 +2132,10 @@ void gpgpu_sim::cycle() {
             m_power_stats->pwr_mem_stat->l2_cache_stats[CURRENT_STAT_IDX]);
       }
     }
+
+    // SHJ: Address Translation cycle (L2 TLB + PTW)
+    if (m_ptw) m_ptw->cycle();
+    if (m_l2_tlb) m_l2_tlb->cycle();
   }
   partiton_reqs_in_parallel += partiton_reqs_in_parallel_per_cycle;
   if (partiton_reqs_in_parallel_per_cycle > 0) {
@@ -2080,6 +2167,11 @@ void gpgpu_sim::cycle() {
           gpu_occupancy.aggregate_warp_slot_filled,
           gpu_occupancy.aggregate_theoretical_warp_slots);
     }
+
+    // SHJ: L2 TLB and PTW cycle (after all SM cores)
+    //m_l2_tlb->cycle();
+    //m_ptw->cycle(); L2 clock domain에서 하는 게 맞나..?
+
     float temp = 0;
     for (unsigned i = 0; i < m_shader_config->num_shader(); i++) {
       temp += m_shader_stats->m_pipeline_duty_cycle[i];

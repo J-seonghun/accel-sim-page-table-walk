@@ -44,6 +44,10 @@
 #include "gpu-cache.h"
 #include "shader.h"
 
+//SHJ: include l2_tlb, ptw
+#include "l2_tlb.h"
+#include "ptw.h"
+
 // constants for statistics printouts
 #define GPU_RSTAT_SHD_INFO 0x1
 #define GPU_RSTAT_BW_STAT 0x2
@@ -409,6 +413,57 @@ extern bool g_interactive_debugger_enabled;
 class gpgpu_sim_config : public power_config,
                          public gpgpu_functional_sim_config {
  public:
+  //SHJ: AT parameters
+  int sh_address_translation_mode; // 1=baseline, 2=MPW batching 
+  int sh_tlb_mode;
+  int sh_ptw_mode;
+  int sh_ptb_mode;
+  int sh_pwc_mode;
+
+  int sh_l1_tlb_sets;
+  int sh_l1_tlb_assoc;
+  int sh_l1_tlb_banks;
+  int sh_l1_tlb_access_latency;
+
+  int sh_page_size_mode; // 0: 4KB, 1: 2MB
+
+  int sh_l2_tlb_sets;
+  int sh_l2_tlb_assoc;
+  int sh_l2_tlb_access_latency;
+  int sh_l1_tlb_mshr_entries;
+  int sh_l2_tlb_mshr_entries;
+  int sh_l2_tlb_banks;
+  
+  int sh_ptw_entries;
+  int sh_ptw_pt_levels;
+  int sh_ptw_vpn_bits;
+  int sh_ptw_buffer_entries;
+
+  char *sh_pwc_entries;
+
+  int sh_page_fault_latency;  // extra cycles on first VPN access (page fault)
+  
+  unsigned sh_page_shift() const { // simple implementation of page size change in TLBs, PTWs, and caches
+    return (sh_page_size_mode == 0) ? 12 : 21; // 4KB or 2MB
+  }
+  //////////////////////////////////////////////////////////////////////////////////////////////////////
+  //SHJ: marching page walks
+  int sh_ptw_pw_queue_size;         // total PW queue entries (defaut 256 = 32 * 8)
+  int sh_ptw_bloom_filter_entries;  // bloom filter entries per walker (defautl 128)
+  int sh_ptw_max_batch_size;        // max batch size per walker (defautl 8)
+  //////////////////////////////////////////////////////////////////////////////////////////////////////
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////
+  // SHJ: SB parameters
+  int sh_tlb_coalescing_enabled;        // 0 = none, 1 = snakebyte
+  int sh_snakebyte_valid_mode;          // 0 = single bit, 1 = 8-bit valid vactor, 2 = encoded
+  int sh_snakebyte_disable_promotion;   // 0 = recursive promotion, 1 = disable promotion
+  int sh_snakebyte_l2_index_shift;      // default 9
+  int sh_snakebyte_fault_prefetch_bits; // 0 = no prefetch, 4 = 64KB, 9 = 2MB
+  int sh_snakebyte_mix_tlb_fills;       // optional
+  int sh_snakebyte_print_stats;         // optional 
+  //////////////////////////////////////////////////////////////////////////////////////////////////////
+
   gpgpu_sim_config(gpgpu_context *ctx)
       : m_shader_config(ctx), m_memory_config(ctx) {
     m_valid = false;
@@ -669,6 +724,14 @@ class gpgpu_sim : public gpgpu_t {
 
   // backward pointer
   class gpgpu_context *gpgpu_ctx;
+  
+  // SHJ: L2 TLB & PTW & memory partition accessor
+  l2_tlb* get_l2_tlb() { return m_l2_tlb; }
+  ptw* get_ptw() { return m_ptw; }
+  const memory_config* get_memory_config() const { return m_memory_config;  }
+  memory_partition_unit* get_memory_partition_unit(unsigned i) {
+    return m_memory_partition_unit[i];
+  }
 
  protected:
   // clocks
@@ -803,6 +866,10 @@ class gpgpu_sim : public gpgpu_t {
     m_functional_sim = false;
     m_functional_sim_kernel = NULL;
   }
+
+  public:
+    l2_tlb *m_l2_tlb;
+    ptw *m_ptw;
 };
 
 class exec_gpgpu_sim : public gpgpu_sim {

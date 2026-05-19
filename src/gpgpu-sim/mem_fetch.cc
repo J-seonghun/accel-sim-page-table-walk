@@ -34,6 +34,31 @@
 
 unsigned mem_fetch::sm_next_mf_request_uid = 1;
 
+// SHJ: constructor for PTW
+mem_fetch::mem_fetch(const mem_access_t &access, unsigned ctrl_size,
+                     const memory_config *config, unsigned long long cycle)
+    : m_access(access) 
+{
+  m_request_uid = sm_next_mf_request_uid++;
+  m_data_size = access.get_size();
+  m_ctrl_size = ctrl_size;
+  m_sid = 0; m_tpc = 0; m_wid = 0;
+  m_streamID = 0;
+  m_is_ptw = false; m_ptw_vpn = 0; m_ptw_level = 0; m_ptw_req_uid = 0;
+
+  config->m_address_mapping.addrdec_tlx(access.get_addr(), &m_raw_addr);
+  m_partition_addr = config->m_address_mapping.partition_address(access.get_addr());
+  m_type = READ_REQUEST;
+  m_timestamp = cycle;
+  m_timestamp2 = 0;
+  m_status = MEM_FETCH_INITIALIZED;
+  m_status_change = cycle;
+  m_mem_config = config;
+  icnt_flit_size = config->icnt_flit_size;
+  original_mf = NULL;
+  original_wr_mf = NULL;
+}
+
 mem_fetch::mem_fetch(const mem_access_t &access, const warp_inst_t *inst,
                      unsigned long long streamID, unsigned ctrl_size,
                      unsigned wid, unsigned sid, unsigned tpc,
@@ -76,6 +101,10 @@ mem_fetch::mem_fetch(const mem_access_t &access, const warp_inst_t *inst,
     m_raw_addr.chip = m_original_mf->get_tlx_addr().chip;
     m_raw_addr.sub_partition = m_original_mf->get_tlx_addr().sub_partition;
   }
+  m_is_ptw = false;
+  m_ptw_vpn = 0;
+  m_ptw_level = 0;
+  m_ptw_req_uid = 0;
 }
 
 mem_fetch::~mem_fetch() { m_status = MEM_FETCH_DELETED; }

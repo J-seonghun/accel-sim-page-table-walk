@@ -33,6 +33,7 @@
 #include "shader.h"
 #include <float.h>
 #include <limits.h>
+#include <stdlib.h>
 #include <string.h>
 #include <array>
 #include "../../libcuda/gpgpu_context.h"
@@ -55,6 +56,39 @@
 #define PRIORITIZE_MSHR_OVER_WB 1
 #define MAX(a, b) (((a) > (b)) ? (a) : (b))
 #define MIN(a, b) (((a) < (b)) ? (a) : (b))
+
+static FILE *g_coalesced_mem_log = NULL;
+static bool g_coalesced_mem_log_checked = false;
+static bool g_coalesced_mem_log_failed = false;
+
+static void close_coalesced_mem_log() {
+  if (g_coalesced_mem_log) {
+    fclose(g_coalesced_mem_log);
+    g_coalesced_mem_log = NULL;
+  }
+}
+
+static FILE *get_coalesced_mem_log() {
+  if (!g_coalesced_mem_log_checked) {
+    g_coalesced_mem_log_checked = true;
+    const char *path = getenv("ACCELSIM_COALESCED_MEM_LOG");
+    if (path && path[0]) {
+      g_coalesced_mem_log = fopen(path, "w");
+      if (g_coalesced_mem_log) {
+        fprintf(g_coalesced_mem_log,
+                "cycle,stage,stream_id,core,tpc,warp,pc,is_write,addr,"
+                "size,page4k,region2m,offset2m,access_type,mf_uid\n");
+        atexit(close_coalesced_mem_log);
+      } else {
+        g_coalesced_mem_log_failed = true;
+        fprintf(stderr,
+                "ACCELSIM_COALESCED_MEM_LOG: failed to open %s\n", path);
+      }
+    }
+  }
+
+  return g_coalesced_mem_log_failed ? NULL : g_coalesced_mem_log;
+}
 
 mem_fetch *shader_core_mem_fetch_allocator::alloc(
     new_addr_type addr, mem_access_type type, unsigned size, bool wr,
@@ -688,6 +722,11 @@ void shader_core_stats::print(FILE *fout) const {
               gpu_stall_shd_mem_breakdown[L_MEM_ST]
                                          [DATA_PORT_STALL]);  // data port stall
                                                               // at data cache
+  fprintf(fout, "gpgpu_stall_shd_mem[gl_mem][tlb_stall] = %d\n",
+          gpu_stall_shd_mem_breakdown[G_MEM_LD][TLB_STALL] +
+              gpu_stall_shd_mem_breakdown[G_MEM_ST][TLB_STALL] +
+              gpu_stall_shd_mem_breakdown[L_MEM_LD][TLB_STALL] +
+              gpu_stall_shd_mem_breakdown[L_MEM_ST][TLB_STALL]);  // TLB miss stall (PTW in-flight)
   // fprintf(fout, "gpgpu_stall_shd_mem[g_mem_ld][mshr_rc] = %d\n",
   // gpu_stall_shd_mem_breakdown[G_MEM_LD][MSHR_RC_FAIL]); fprintf(fout,
   // "gpgpu_stall_shd_mem[g_mem_ld][icnt_rc] = %d\n",
@@ -2041,6 +2080,28 @@ mem_stage_stall_type ldst_unit::process_cache_access(
   return result;
 }
 
+void ldst_unit::log_coalesced_mem_access(const char *stage, mem_fetch *mf) const {
+  FILE *fp = get_coalesced_mem_log();
+  if (!fp || !mf) return;
+
+  const unsigned long long cycle =
+      m_core->get_gpu()->gpu_sim_cycle + m_core->get_gpu()->gpu_tot_sim_cycle;
+  const new_addr_type addr = mf->get_addr();
+  const new_addr_type page4k = addr & ~((new_addr_type)4096 - 1);
+  const new_addr_type region2m = addr & ~((new_addr_type)2097152 - 1);
+  const new_addr_type offset2m = addr & ((new_addr_type)2097152 - 1);
+
+  fprintf(fp,
+          "%llu,%s,%llu,%u,%u,%u,0x%llx,%u,0x%llx,%u,0x%llx,0x%llx,"
+          "%llu,%s,%u\n",
+          cycle, stage, mf->get_streamID(), mf->get_sid(), mf->get_tpc(),
+          mf->get_wid(), (unsigned long long)mf->get_pc(),
+          mf->get_is_write() ? 1 : 0, (unsigned long long)addr,
+          mf->get_access_size(), (unsigned long long)page4k,
+          (unsigned long long)region2m, (unsigned long long)offset2m,
+          mem_access_type_str(mf->get_access_type()), mf->get_request_uid());
+}
+
 mem_stage_stall_type ldst_unit::process_memory_access_queue(cache_t *cache,
                                                             warp_inst_t &inst) {
   mem_stage_stall_type result = NO_RC_FAIL;
@@ -2053,6 +2114,7 @@ mem_stage_stall_type ldst_unit::process_memory_access_queue(cache_t *cache,
       inst, inst.accessq_back(),
       m_core->get_gpu()->gpu_sim_cycle + m_core->get_gpu()->gpu_tot_sim_cycle);
   std::list<cache_event> events;
+  log_coalesced_mem_access("CACHE_ACCESS", mf);
   enum cache_request_status status = cache->access(
       mf->get_addr(), mf,
       m_core->get_gpu()->gpu_sim_cycle + m_core->get_gpu()->gpu_tot_sim_cycle,
@@ -2071,6 +2133,35 @@ mem_stage_stall_type ldst_unit::process_memory_access_queue_l1cache(
 
       if (inst.accessq_empty()) return result;
 
+      // SHJ: 0328/0329: per-access TLB check; on TLB_STALL enqueue to replay queue
+      if (m_l1_tlb && m_l1_tlb->is_enabled()) {
+        const mem_access_t &back = inst.accessq_back();
+        mem_stage_stall_type tlb_rc = m_l1_tlb->access(back.get_addr());
+        if (tlb_rc == TLB_STALL) {
+          mem_fetch *mf = m_mf_allocator->alloc(
+              inst, back,
+              m_core->get_gpu()->gpu_sim_cycle + m_core->get_gpu()->gpu_tot_sim_cycle);
+          new_addr_type vpn = back.get_addr() >>
+                              m_core->get_gpu()->get_config().sh_page_shift();
+          // 0329 fix: inc_store_req here so the warp is not prematurely
+          // considered "done" before the store ack returns from memory.
+          if (inst.is_store()) {
+            unsigned inc_ack =
+                (m_config->m_L1D_config.get_mshr_type() == SECTOR_ASSOC)
+                    ? (mf->get_data_size() / SECTOR_SIZE)
+                    : 1;
+            for (unsigned k = 0; k < inc_ack; ++k)
+              m_core->inc_store_req(inst.warp_id());
+          }
+          m_l1_tlb->add_replay(vpn, mf, false /*L1D*/);
+          inst.accessq_pop_back();
+          continue; // process next access without stalling
+        } else if (tlb_rc != NO_RC_FAIL) { // BK_CONF
+          result = tlb_rc;
+          break;
+        }
+      }
+
       mem_fetch *mf =
           m_mf_allocator->alloc(inst, inst.accessq_back(),
                                 m_core->get_gpu()->gpu_sim_cycle +
@@ -2080,6 +2171,7 @@ mem_stage_stall_type ldst_unit::process_memory_access_queue_l1cache(
 
       if ((l1_latency_queue[bank_id][m_config->m_L1D_config.l1_latency - 1]) ==
           NULL) {
+        log_coalesced_mem_access("L1D_LATQ_ENQ", mf);
         l1_latency_queue[bank_id][m_config->m_L1D_config.l1_latency - 1] = mf;
 
         if (mf->get_inst().is_store()) {
@@ -2101,7 +2193,7 @@ mem_stage_stall_type ldst_unit::process_memory_access_queue_l1cache(
                 // cycle
       }
     }
-    if (!inst.accessq_empty() && result != BK_CONF) result = COAL_STALL;
+    if (!inst.accessq_empty() && result != BK_CONF && result != TLB_STALL) result = COAL_STALL;
 
     return result;
   } else {
@@ -2110,6 +2202,7 @@ mem_stage_stall_type ldst_unit::process_memory_access_queue_l1cache(
                               m_core->get_gpu()->gpu_sim_cycle +
                                   m_core->get_gpu()->gpu_tot_sim_cycle);
     std::list<cache_event> events;
+    log_coalesced_mem_access("L1D_ACCESS", mf);
     enum cache_request_status status = cache->access(
         mf->get_addr(), mf,
         m_core->get_gpu()->gpu_sim_cycle + m_core->get_gpu()->gpu_tot_sim_cycle,
@@ -2124,6 +2217,7 @@ void ldst_unit::L1_latency_queue_cycle() {
     if ((l1_latency_queue[j][0]) != NULL) {
       mem_fetch *mf_next = l1_latency_queue[j][0];
       std::list<cache_event> events;
+      log_coalesced_mem_access("L1D_ACCESS_FROM_LATQ", mf_next);
       enum cache_request_status status =
           m_L1D->access(mf_next->get_addr(), mf_next,
                         m_core->get_gpu()->gpu_sim_cycle +
@@ -2269,8 +2363,6 @@ bool ldst_unit::memory_cycle(warp_inst_t &inst,
   if (inst.accessq_empty()) return true;
 
   mem_stage_stall_type stall_cond = NO_RC_FAIL;
-  const mem_access_t &access = inst.accessq_back();
-
   bool bypassL1D = false;
   if (CACHE_GLOBAL == inst.cache_op || (m_L1D == NULL)) {
     bypassL1D = true;
@@ -2288,6 +2380,28 @@ bool ldst_unit::memory_cycle(warp_inst_t &inst,
         break;
       }
       const mem_access_t &access = inst.accessq_back();
+
+      // SHJ: 0328/0329: per-access TLB check; on TLB_STALL enqueue to replay queue
+      if (m_l1_tlb && m_l1_tlb->is_enabled()) {
+        mem_stage_stall_type tlb_rc = m_l1_tlb->access(access.get_addr());
+        if (tlb_rc == TLB_STALL) {
+          mem_fetch *mf = m_mf_allocator->alloc(
+              inst, access,
+              m_core->get_gpu()->gpu_sim_cycle + m_core->get_gpu()->gpu_tot_sim_cycle);
+          new_addr_type vpn = access.get_addr() >>
+                              m_core->get_gpu()->get_config().sh_page_shift();
+          // 0329 fix: inc_store_req here so the warp is not prematurely considered 
+          // "done" before the store ack returns from memory.
+          if (inst.is_store()) m_core->inc_store_req(inst.warp_id());
+          m_l1_tlb->add_replay(vpn, mf, true);  // bypass_l1d
+          inst.accessq_pop_back();
+          continue; // process next access without stalling
+        } else if (tlb_rc != NO_RC_FAIL) { // BK_CONF
+          stall_cond = tlb_rc;
+          break;
+        }
+      }
+
       unsigned size = access.get_size() + control_size;
       // printf("Interconnect:Addr: %x, size=%d\n",access.get_addr(),size);
       if (m_memory_config->SST_mode &&
@@ -2307,6 +2421,7 @@ bool ldst_unit::memory_cycle(warp_inst_t &inst,
             m_mf_allocator->alloc(inst, access,
                                   m_core->get_gpu()->gpu_sim_cycle +
                                       m_core->get_gpu()->gpu_tot_sim_cycle);
+        log_coalesced_mem_access("ICNT_PUSH", mf);
         m_icnt->push(mf);
         inst.accessq_pop_back();
         // inst.clear_active( access.get_warp_mask() );
@@ -2656,6 +2771,22 @@ ldst_unit::ldst_unit(mem_fetch_interface *icnt,
                                  (mem_fetch *)NULL);
   }
   m_name = "MEM ";
+
+  // SHJ: create L1 TLB
+  int tlb_mode = m_gpu->get_config().sh_tlb_mode;
+  m_l1_tlb = new l1_tlb(m_gpu, sid, 
+                        m_gpu->get_config().sh_address_translation_mode, 
+                        m_gpu->get_config().sh_l1_tlb_sets, 
+                        m_gpu->get_config().sh_l1_tlb_assoc,
+                        m_gpu->get_config().sh_l1_tlb_banks,
+                        m_gpu->get_config().sh_l1_tlb_access_latency,
+                        m_gpu->get_config().sh_l1_tlb_mshr_entries,
+                        m_gpu->get_config().sh_page_shift(),
+                        tlb_mode);
+  m_l1_tlb_mshr = new tlb_mshr(tlb_mode == 1 ? UINT_MAX : m_gpu->get_config().sh_l1_tlb_mshr_entries);
+
+  m_l1_tlb->init(m_l1_tlb_mshr, m_gpu->get_l2_tlb(), m_stats);
+  m_gpu->get_l2_tlb()->register_l1(sid, m_l1_tlb, m_l1_tlb_mshr);
 }
 
 ldst_unit::ldst_unit(mem_fetch_interface *icnt,
@@ -2811,6 +2942,58 @@ void ldst_unit::writeback() {
   }
 }
 
+// SHJ: 0329: issue translated mem_fetches (from TLB replay queue) to ICNT or L1D latency queue
+void ldst_unit::process_tlb_replay() {
+  if (!m_l1_tlb) return;
+  auto &ready = m_l1_tlb->m_replay_ready;
+
+  // process up to l1_banks entries per cycle (mirrors memory_cycle throughput)
+  for (unsigned i = 0; i < m_config->m_L1D_config.l1_banks && !ready.empty(); i++) {
+    l1_tlb::replay_entry_t &entry = ready.front();
+    mem_fetch *mf = entry.mf;
+    bool issued = false;
+
+    if (entry.bypass_l1d) {
+      // bypass L1D: push directly to ICNT
+      unsigned control_size =
+          mf->get_inst().is_store() ? WRITE_PACKET_SIZE : READ_PACKET_SIZE;
+      unsigned size = mf->get_data_size() + control_size;
+      if (m_memory_config->SST_mode) {
+        if (static_cast<sst_memory_interface *>(m_icnt)->full(
+                size, mf->get_inst().is_store() || mf->get_inst().isatomic(),
+                mf->get_access_type()))
+          break; // ICNT full, retry next cycle
+        log_coalesced_mem_access("TLB_REPLAY_ICNT_PUSH", mf);
+        m_icnt->push(mf);
+        issued = true;
+      } else {
+        if (!m_icnt->full(size, mf->get_inst().is_store() || mf->get_inst().isatomic())) {
+          log_coalesced_mem_access("TLB_REPLAY_ICNT_PUSH", mf);
+          m_icnt->push(mf);
+          // inc_store_req was already called at add_replay() time (0329 fix)
+          issued = true;
+        }
+      }
+    } else {
+      // L1D path: enqueue to L1D latency queue
+      assert(m_config->m_L1D_config.l1_latency > 0);
+      unsigned bank_id = m_config->m_L1D_config.set_bank(mf->get_addr());
+      assert(bank_id < m_config->m_L1D_config.l1_banks);
+      if (l1_latency_queue[bank_id][m_config->m_L1D_config.l1_latency - 1] == NULL) {
+        log_coalesced_mem_access("TLB_REPLAY_L1D_LATQ_ENQ", mf);
+        l1_latency_queue[bank_id][m_config->m_L1D_config.l1_latency - 1] = mf;
+        // inc_store_req was already called at add_replay() time (0329 fix)
+        issued = true;
+      }
+    }
+    if (issued) {
+      ready.pop_front();
+    } else {
+      break; // replay queue head cannot be issued, retry next cycle
+    }
+  }
+}
+
 unsigned ldst_unit::clock_multiplier() const {
   // to model multiple read port, we give multiple cycles for the memory units
   if (m_config->mem_unit_ports)
@@ -2909,6 +3092,12 @@ void ldst_unit::cycle() {
   if (m_L1D) {
     m_L1D->cycle();
     if (m_config->m_L1D_config.l1_latency > 0) L1_latency_queue_cycle();
+  }
+
+  // SHJ: cycle L1 TLB
+  if (m_l1_tlb && m_l1_tlb->is_enabled()) {
+    m_l1_tlb->cycle();
+    process_tlb_replay(); // 0329: issue translated mem_fetches to cache/ICNT
   }
 
   warp_inst_t &pipe_reg = *m_dispatch_reg;
