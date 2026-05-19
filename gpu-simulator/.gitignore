@@ -1,3 +1,5 @@
 bin/
 build/
-gpgpu-sim/
+gpgpu-sim/*
+!gpgpu-sim/src/
+!gpgpu-sim/src/**
